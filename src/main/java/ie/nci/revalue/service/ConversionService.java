@@ -3,14 +3,21 @@ package ie.nci.revalue.service;
 import ie.nci.revalue.repository.LoyaltyProviderRepository;
 import ie.nci.revalue.repository.WalletRepository;
 import ie.nci.revalue.repository.TransactionRepository;
-import java.math.BigDecimal;
-import java.math.RoundingMode;
+import ie.nci.revalue.repository.CreditBatchRepository;
+
 import ie.nci.revalue.entity.LoyaltyProvider;
-import java.util.NoSuchElementException;
 import ie.nci.revalue.entity.Wallet;
 import ie.nci.revalue.entity.Transaction;
-import org.springframework.transaction.annotation.Transactional;
+import ie.nci.revalue.entity.CreditBatch;
+
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.LocalDateTime;
 import java.util.NoSuchElementException;
+import java.util.NoSuchElementException;
+
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -19,16 +26,20 @@ public class ConversionService {
     private final LoyaltyProviderRepository loyaltyProviderRepository;
     private final WalletRepository walletRepository;
     private final TransactionRepository transactionRepository;
+    private final CreditBatchRepository creditBatchRepository;
 
     public ConversionService(
             LoyaltyProviderRepository loyaltyProviderRepository,
             WalletRepository walletRepository,
-            TransactionRepository transactionRepository) {
+            TransactionRepository transactionRepository,
+            CreditBatchRepository creditBatchRepository) {
 
         this.loyaltyProviderRepository = loyaltyProviderRepository;
         this.walletRepository = walletRepository;
         this.transactionRepository = transactionRepository;
+        this.creditBatchRepository = creditBatchRepository;
     }
+
     public BigDecimal calculateCredits(
             BigDecimal points,
             BigDecimal conversionRate) {
@@ -91,42 +102,47 @@ public class ConversionService {
             Long providerId,
             BigDecimal points) {
 
-        // Validate input
         if (userId == null) {
             throw new IllegalArgumentException(
                     "User ID cannot be null."
             );
         }
 
-        // Find and validate the loyalty provider
         LoyaltyProvider provider = getActiveProvider(providerId);
 
-        // Calculate ReValue Credits
         BigDecimal credits = calculateCredits(
                 points,
                 provider.getConversionRate()
         );
 
-        // Find and lock the user's wallet
         Wallet wallet = walletRepository
                 .findByUserIdForUpdate(userId)
                 .orElseThrow(() -> new NoSuchElementException(
-                        "Wallet not found for this user."
+                        "Wallet not found."
                 ));
 
-        // Update wallet balance
         BigDecimal newBalance = wallet.getBalance().add(credits);
-        wallet.setBalance(newBalance);
 
+        wallet.setBalance(newBalance);
         walletRepository.save(wallet);
 
-        // Register the conversion transaction
         Transaction transaction = new Transaction(
                 wallet,
                 "CONVERSION",
                 credits
         );
 
-        return transactionRepository.save(transaction);
+        Transaction savedTransaction = transactionRepository.save(transaction);
+
+// Create a credit batch with a 30-day expiration period
+        CreditBatch creditBatch = new CreditBatch(
+                wallet,
+                credits,
+                LocalDateTime.now().plusDays(30)
+        );
+
+        creditBatchRepository.save(creditBatch);
+
+        return savedTransaction;
     }
 }

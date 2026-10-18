@@ -9,15 +9,17 @@ import ie.nci.revalue.entity.LoyaltyProvider;
 import ie.nci.revalue.entity.Wallet;
 import ie.nci.revalue.entity.User;
 import ie.nci.revalue.entity.Transaction;
+import ie.nci.revalue.entity.CreditBatch;
 
 import ie.nci.revalue.repository.LoyaltyProviderRepository;
 import ie.nci.revalue.repository.WalletRepository;
 import ie.nci.revalue.repository.TransactionRepository;
+import ie.nci.revalue.repository.CreditBatchRepository;
 
 class ConversionServiceTest {
 
     private final ConversionService conversionService =
-            new ConversionService(null, null, null);
+            new ConversionService(null, null, null, null);
 
     @Test
     void shouldCalculateCreditsCorrectly() {
@@ -65,10 +67,14 @@ class ConversionServiceTest {
         TransactionRepository transactionRepository =
                 mock(TransactionRepository.class);
 
+        CreditBatchRepository creditBatchRepository =
+                mock(CreditBatchRepository.class);
+
         ConversionService service = new ConversionService(
                 providerRepository,
                 walletRepository,
-                transactionRepository
+                transactionRepository,
+                creditBatchRepository
         );
 
         // Create a simulated loyalty provider
@@ -136,10 +142,14 @@ class ConversionServiceTest {
         TransactionRepository transactionRepository =
                 mock(TransactionRepository.class);
 
+        CreditBatchRepository creditBatchRepository =
+                mock(CreditBatchRepository.class);
+
         ConversionService service = new ConversionService(
                 providerRepository,
                 walletRepository,
-                transactionRepository
+                transactionRepository,
+                creditBatchRepository
         );
 
         LoyaltyProvider provider = new LoyaltyProvider(
@@ -166,5 +176,7 @@ class ConversionServiceTest {
 
         verify(transactionRepository, never())
                 .save(any(Transaction.class));
+
+        verifyNoInteractions(creditBatchRepository);
     }
 }
