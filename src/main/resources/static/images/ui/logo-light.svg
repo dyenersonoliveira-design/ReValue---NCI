@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="420"
+     height="100"
+     viewBox="0 0 420 100"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">ReValue</title>
+
+  <desc id="desc">
+    Light ReValue wordmark for dark backgrounds.
+  </desc>
+
+  <style>
+    .wordmark {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 61px;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: -2.2px;
+    }
+  </style>
+
+  <text x="15"
+        y="73"
+        class="wordmark"
+        fill="#F7F8F2">
+    Re<tspan fill="#86A9F5">V</tspan>alue
+  </text>
+
+</svg>

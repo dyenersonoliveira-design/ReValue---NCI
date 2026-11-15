@@ -75,5 +75,38 @@ public class AuthService {
 
         return savedUser;
     }
+
+
+    public User authenticate(String email, String password) {
+
+        if (email == null || email.isBlank()
+                || password == null || password.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Email and password are required."
+            );
+        }
+
+        String normalizedEmail = email.trim().toLowerCase(
+                java.util.Locale.ROOT
+        );
+
+        User user = userRepository.findByEmail(normalizedEmail)
+                .orElseThrow(() -> new org.springframework.security
+                        .authentication.BadCredentialsException(
+                        "Invalid email or password."
+                ));
+
+        if (!passwordEncoder.matches(
+                password, user.getPasswordHash())) {
+
+            throw new org.springframework.security
+                    .authentication.BadCredentialsException(
+                    "Invalid email or password."
+            );
+        }
+
+        return user;
+    }
+
 }
 

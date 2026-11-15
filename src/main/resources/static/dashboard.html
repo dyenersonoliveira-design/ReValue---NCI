@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- ========================================
+       PAGE METADATA
+  ========================================= -->
+
+  <meta charset="UTF-8">
+
+  <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+          name="description"
+          content="Manage your ReValue Credits, review transactions and explore eligible conversion options."
+  >
+
+  <meta name="theme-color" content="#064D43">
+
+  <title>Dashboard | ReValue</title>
+
+
+  <!-- ========================================
+       GOOGLE FONTS
+  ========================================= -->
+
+  <link
+          rel="preconnect"
+          href="https://fonts.googleapis.com"
+  >
+
+  <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin
+  >
+
+  <link
+          href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+  >
+
+
+  <!-- ========================================
+       FAVICON
+  ========================================= -->
+
+  <link
+          rel="icon"
+          href="/images/ui/logo.svg"
+          type="image/svg+xml"
+  >
+
+
+  <!-- ========================================
+       STYLESHEETS
+  ========================================= -->
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <link rel="stylesheet" href="/css/pages.css">
+
+
+  <!-- ========================================
+       JAVASCRIPT
+  ========================================= -->
+
+  <script src="/js/main.js" defer></script>
+
+  <script src="/js/api.js" defer></script>
+
+  <script src="/js/dashboard.js" defer></script>
+
+</head>
+
+
+<body>
+
+<!-- ========================================
+     MAIN NAVIGATION
+========================================= -->
+
+<nav
+        class="top-nav"
+        id="main-nav"
+        aria-label="Main navigation"
+>
+
+  <!-- Brand Logo -->
+  <a
+          href="/index.html"
+          class="site-logo"
+          aria-label="ReValue home"
+  >
+
+    <img
+            src="/images/ui/logo.svg"
+            alt="ReValue"
+            class="brand-logo"
+            width="160"
+    >
+
+  </a>
+
+
+  <!-- Mobile Navigation Button -->
+  <button
+          class="nav-hamburger"
+          id="nav-hamburger"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-controls="nav-links"
+          aria-expanded="false"
+  >
+
+    <span></span>
+    <span></span>
+    <span></span>
+
+  </button>
+
+
+  <!-- Navigation Links -->
+  <div
+          class="nav-links"
+          id="nav-links"
+  >
+
+    <a href="/index.html">
+      Home
+    </a>
+
+    <a href="/about.html">
+      About Us
+    </a>
+
+    <a href="/how-it-works.html">
+      How It Works
+    </a>
+
+    <a href="/rewards.html">
+      Rewards
+    </a>
+
+    <a
+            href="/dashboard.html"
+            class="current-page"
+            aria-current="page"
+    >
+      Dashboard
+    </a>
+
+    <a href="/login.html">
+      Log In
+    </a>
+
+    <a
+            href="/register.html"
+            class="nav-cta-button"
+    >
+      Get Started
+    </a>
+
+  </div>
+
+</nav>
+
+
+<!-- ========================================
+     MAIN DASHBOARD CONTENT
+========================================= -->
+
+<main>
+
+
+  <!-- ====================================
+       SECTION 01 — DASHBOARD INTRODUCTION
+  ===================================== -->
+
+  <header class="inner-hero">
+
+    <!-- Introduction Text -->
+    <div class="inner-hero-copy">
+
+      <p class="section-label">
+        YOUR PERSONAL SPACE
+      </p>
+
+      <h1>
+        Your value,
+        <em>in one place.</em>
+      </h1>
+
+      <p class="lead">
+        Manage your ReValue Credits,
+        review transactions and explore
+        eligible conversion options.
+      </p>
+
+    </div>
+
+
+    <!-- Editorial Illustration -->
+    <div
+            class="inner-hero-art"
+            aria-hidden="true"
+    >
+
+                <span>
+                    R<span class="art-arrow">↗</span>
+                </span>
+
+      <small>
+        GIVE VALUE A SECOND LIFE
+      </small>
+
+    </div>
+
+  </header>
+
+
+  <!-- ====================================
+       SECTION 02 — USER WALLET
+  ===================================== -->
+
+  <section
+          class="content-section"
+          aria-label="Your ReValue wallet"
+  >
+
+    <!-- Section Heading -->
+    <div class="section-top">
+
+      <div>
+
+        <p
+                class="section-label"
+                id="welcome-user"
+        >
+          YOUR WALLET
+        </p>
+
+        <h2 class="section-heading">
+          Your <em>balance.</em>
+        </h2>
+
+      </div>
+
+
+      <!-- Logout Button -->
+      <button
+              id="logout-button"
+              class="outline-button"
+              type="button"
+      >
+        Log out
+      </button>
+
+    </div>
+
+
+    <!-- Dashboard Status -->
+    <p
+            class="status-line"
+            id="dashboard-status"
+            role="status"
+            aria-live="polite"
+    >
+      Checking your session…
+    </p>
+
+
+    <!-- Wallet Balance Card -->
+    <div class="wallet-card">
+
+      <p>
+        Available balance
+      </p>
+
+      <strong id="wallet-balance">
+        — RC
+      </strong>
+
+      <span>
+                    ReValue Credits
+                </span>
+
+    </div>
+
+
+    <!-- =================================
+         DASHBOARD FUNCTIONALITY GRID
+    ================================== -->
+
+    <div class="dashboard-grid">
+
+
+      <!-- =============================
+           CONVERSION CARD
+      ============================== -->
+
+      <article class="editorial-card">
+
+                    <span class="card-number">
+                        CONVERT
+                    </span>
+
+        <h3>
+          Convert rewards
+        </h3>
+
+
+        <!-- Conversion Form -->
+        <form
+                id="convert-form"
+                class="compact-form"
+        >
+
+          <!-- Loyalty Provider -->
+          <label for="provider-id">
+            Provider
+          </label>
+
+          <select
+                  id="provider-id"
+                  required
+          >
+            <option value="">
+              Loading providers…
+            </option>
+          </select>
+
+
+          <!-- Loyalty Points -->
+          <label for="points">
+            Loyalty points
+          </label>
+
+          <input
+                  id="points"
+                  type="number"
+                  min="1"
+                  step="1"
+                  required
+          >
+
+
+          <!-- Submit Conversion -->
+          <button
+                  class="main-button"
+                  type="submit"
+          >
+            Convert points ↗
+          </button>
+
+
+          <!-- Conversion Feedback -->
+          <p
+                  id="convert-status"
+                  class="status-line"
+                  role="status"
+                  aria-live="polite"
+          ></p>
+
+        </form>
+
+      </article>
+
+
+      <!-- =============================
+           TRANSACTION HISTORY CARD
+      ============================== -->
+
+      <article class="editorial-card">
+
+                    <span class="card-number">
+                        HISTORY
+                    </span>
+
+        <h3>
+          Recent transactions
+        </h3>
+
+
+        <!-- Transactions Loaded by JavaScript -->
+        <div id="transactions-list">
+          No transactions loaded yet.
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- ========================================
+     FOOTER
+========================================= -->
+
+<footer class="site-footer">
+
+  <!-- Footer Brand -->
+  <div class="footer-logo-wrap">
+
+    <img
+            src="/images/ui/logo.svg"
+            alt="ReValue"
+            class="footer-brand-logo"
+            width="140"
+    >
+
+  </div>
+
+
+  <!-- Footer Tagline -->
+  <div>
+    Give Your Points a Second Life.
+  </div>
+
+
+  <!-- Copyright -->
+  <div>
+    © 2026 ReValue · Academic Project
+  </div>
+
+</footer>
+
+</body>
+
+</html>

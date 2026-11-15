@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="420"
+     height="100"
+     viewBox="0 0 420 100">
+
+  <title>ReValue</title>
+
+  <style>
+    .wordmark {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 61px;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: -2.2px;
+    }
+  </style>
+
+  <text x="15"
+        y="73"
+        class="wordmark"
+        fill="#064D43">
+    Re<tspan fill="#2254BA">V</tspan>alue
+  </text>
+
+</svg>

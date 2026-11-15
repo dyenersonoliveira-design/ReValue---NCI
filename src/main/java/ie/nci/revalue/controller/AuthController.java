@@ -31,6 +31,37 @@ public class AuthController {
             String message
     ) {}
 
+    public record LoginRequest(
+            String email,
+            String password
+    ) {}
+
+    public record LoginResponse(
+            Long userId,
+            String fullName,
+            String email,
+            String message
+    ) {}
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponse> login(
+            @RequestBody LoginRequest request) {
+
+        User user = authService.authenticate(
+                request.email(),
+                request.password()
+        );
+
+        LoginResponse response = new LoginResponse(
+                user.getId(),
+                user.getFullName(),
+                user.getEmail(),
+                "Credentials verified successfully."
+        );
+
+        return ResponseEntity.ok(response);
+    }
+
     @PostMapping("/register")
     public ResponseEntity<RegistrationResponse> register(
             @RequestBody RegistrationRequest request) {

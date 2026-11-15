@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- ========================================
+       PAGE METADATA
+  ========================================= -->
+
+  <meta charset="UTF-8">
+
+  <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+          name="description"
+          content="Create an account to explore your wallet and available reward conversions."
+  >
+
+  <meta name="theme-color" content="#064D43">
+
+  <title>Register | ReValue</title>
+
+
+  <!-- ========================================
+       GOOGLE FONTS
+  ========================================= -->
+
+  <link
+          rel="preconnect"
+          href="https://fonts.googleapis.com"
+  >
+
+  <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin
+  >
+
+  <link
+          href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+  >
+
+
+  <!-- ========================================
+       FAVICON
+  ========================================= -->
+
+  <link
+          rel="icon"
+          href="/images/ui/logo.svg"
+          type="image/svg+xml"
+  >
+
+
+  <!-- ========================================
+       STYLESHEETS
+  ========================================= -->
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <link rel="stylesheet" href="/css/pages.css">
+
+
+  <!-- ========================================
+       JAVASCRIPT
+  ========================================= -->
+
+  <script src="/js/main.js" defer></script>
+
+  <script src="/js/api.js" defer></script>
+
+  <script src="/js/auth.js" defer></script>
+
+</head>
+
+
+<body>
+
+<!-- ========================================
+     MAIN NAVIGATION
+========================================= -->
+
+<nav
+        class="top-nav"
+        id="main-nav"
+        aria-label="Main navigation"
+>
+
+  <!-- Brand Logo -->
+  <a
+          href="/index.html"
+          class="site-logo"
+          aria-label="ReValue home"
+  >
+
+    <img
+            src="/images/ui/logo.svg"
+            alt="ReValue"
+            class="brand-logo"
+            width="160"
+    >
+
+  </a>
+
+
+  <!-- Mobile Navigation Button -->
+  <button
+          class="nav-hamburger"
+          id="nav-hamburger"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-controls="nav-links"
+          aria-expanded="false"
+  >
+
+    <span></span>
+    <span></span>
+    <span></span>
+
+  </button>
+
+
+  <!-- Navigation Links -->
+  <div
+          class="nav-links"
+          id="nav-links"
+  >
+
+    <a href="/index.html">
+      Home
+    </a>
+
+    <a href="/about.html">
+      About Us
+    </a>
+
+    <a href="/how-it-works.html">
+      How It Works
+    </a>
+
+    <a href="/rewards.html">
+      Rewards
+    </a>
+
+    <a href="/dashboard.html">
+      Dashboard
+    </a>
+
+    <a href="/login.html">
+      Log In
+    </a>
+
+    <a
+            href="/register.html"
+            class="nav-cta-button"
+            aria-current="page"
+    >
+      Get Started
+    </a>
+
+  </div>
+
+</nav>
+
+
+<!-- ========================================
+     MAIN PAGE CONTENT
+========================================= -->
+
+<main>
+
+
+  <!-- ====================================
+       SECTION 01 — REGISTRATION INTRODUCTION
+  ===================================== -->
+
+  <header class="inner-hero">
+
+    <!-- Introduction Text -->
+    <div class="inner-hero-copy">
+
+      <p class="section-label">
+        JOIN REVALUE
+      </p>
+
+      <h1>
+        Start a
+        <em>second life.</em>
+      </h1>
+
+      <p class="lead">
+        Create an account to explore
+        your wallet and available
+        reward conversions.
+      </p>
+
+    </div>
+
+
+    <!-- Editorial Illustration -->
+    <div
+            class="inner-hero-art"
+            aria-hidden="true"
+    >
+
+                <span>
+                    R<span class="art-arrow">↗</span>
+                </span>
+
+      <small>
+        GIVE VALUE A SECOND LIFE
+      </small>
+
+    </div>
+
+  </header>
+
+
+  <!-- ====================================
+       SECTION 02 — REGISTRATION FORM
+  ===================================== -->
+
+  <section
+          class="content-section form-section"
+          aria-label="Create your ReValue account"
+  >
+
+    <form
+            id="register-form"
+            class="editorial-form"
+    >
+
+      <!-- Form Heading -->
+      <h2>
+        Create an account
+      </h2>
+
+
+      <!-- Full Name -->
+      <label for="fullName">
+        Full name
+      </label>
+
+      <input
+              id="fullName"
+              name="fullName"
+              type="text"
+              autocomplete="name"
+              minlength="2"
+              placeholder="Your full name"
+              required
+      >
+
+
+      <!-- Email Address -->
+      <label for="email">
+        Email address
+      </label>
+
+      <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+      >
+
+
+      <!-- Password -->
+      <label for="password">
+        Password
+      </label>
+
+      <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+      >
+
+
+      <!-- Confirm Password -->
+      <label for="confirmPassword">
+        Confirm password
+      </label>
+
+      <input
+              id="confirmPassword"
+              name="confirmPassword"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+      >
+
+
+      <!-- Submit Registration -->
+      <button
+              class="main-button"
+              type="submit"
+      >
+        Create account ↗
+      </button>
+
+
+      <!-- Registration Feedback -->
+      <p
+              id="auth-status"
+              class="status-line"
+              role="status"
+              aria-live="polite"
+      ></p>
+
+
+      <!-- Login Redirect -->
+      <p>
+        Already registered?
+
+        <a
+                class="inline-link"
+                href="/login.html"
+        >
+          Log in
+        </a>
+      </p>
+
+    </form>
+
+  </section>
+
+</main>
+
+
+<!-- ========================================
+     FOOTER
+========================================= -->
+
+<footer class="site-footer">
+
+  <!-- Footer Brand -->
+  <div class="footer-logo-wrap">
+
+    <img
+            src="/images/ui/logo.svg"
+            alt="ReValue"
+            class="footer-brand-logo"
+            width="140"
+    >
+
+  </div>
+
+
+  <!-- Footer Tagline -->
+  <div>
+    Give Your Points a Second Life.
+  </div>
+
+
+  <!-- Copyright -->
+  <div>
+    © 2026 ReValue · Academic Project
+  </div>
+
+</footer>
+
+</body>
+
+</html>
