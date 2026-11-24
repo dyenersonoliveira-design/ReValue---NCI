@@ -1,3 +1,4 @@
+
 package ie.nci.revalue.service;
 
 import ie.nci.revalue.entity.Transaction;
@@ -10,10 +11,15 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 import java.util.NoSuchElementException;
 
 @Service
 public class TransactionHistoryService {
+
+    private static final Set<String> VALID_TRANSACTION_TYPES =
+            Set.of("CONVERSION", "REDEMPTION", "EXPIRATION");
 
     private final TransactionRepository transactionRepository;
     private final WalletRepository walletRepository;
@@ -33,7 +39,9 @@ public class TransactionHistoryService {
         Wallet wallet = getWallet(userId);
 
         return transactionRepository
-                .findByWalletIdOrderByCreatedAtDesc(wallet.getId());
+                .findByWalletIdOrderByCreatedAtDescIdDesc(
+                        wallet.getId()
+                );
     }
 
     // Retrieve transactions by type
@@ -42,38 +50,36 @@ public class TransactionHistoryService {
             Long userId,
             String type) {
 
-        Wallet wallet = getWallet(userId);
-
         if (type == null || type.isBlank()) {
             throw new IllegalArgumentException(
                     "Transaction type cannot be empty."
             );
         }
 
-        String normalizedType = type.trim().toUpperCase();
+        String normalizedType =
+                type.trim().toUpperCase(Locale.ROOT);
 
-        if (!List.of(
-                "CONVERSION",
-                "REDEMPTION",
-                "EXPIRATION"
-        ).contains(normalizedType)) {
+        if (!VALID_TRANSACTION_TYPES.contains(normalizedType)) {
             throw new IllegalArgumentException(
                     "Invalid transaction type."
             );
         }
 
-        return transactionRepository.findByWalletIdAndType(
-                wallet.getId(),
-                normalizedType
-        );
+        Wallet wallet = getWallet(userId);
+
+        return transactionRepository
+                .findByWalletIdAndTypeOrderByCreatedAtDescIdDesc(
+                        wallet.getId(),
+                        normalizedType
+                );
     }
 
     // Find the wallet belonging to the user
     private Wallet getWallet(Long userId) {
 
-        if (userId == null) {
+        if (userId == null || userId <= 0) {
             throw new IllegalArgumentException(
-                    "User ID cannot be null."
+                    "User ID must be a positive number."
             );
         }
 

@@ -31,6 +31,7 @@ public class LoyaltyProviderController {
             boolean active
     ) {}
 
+    // Convert a provider entity into a response DTO
     private ProviderResponse toResponse(LoyaltyProvider provider) {
 
         return new ProviderResponse(
@@ -60,15 +61,18 @@ public class LoyaltyProviderController {
     public ResponseEntity<ProviderResponse> getProviderById(
             @PathVariable Long id) {
 
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException(
+                    "Provider ID must be a positive number."
+            );
+        }
+
         LoyaltyProvider provider = loyaltyProviderRepository
                 .findById(id)
+                .filter(LoyaltyProvider::isActive)
                 .orElseThrow(() -> new NoSuchElementException(
                         "Loyalty provider not found."
                 ));
-
-        if (!provider.isActive()) {
-            return ResponseEntity.notFound().build();
-        }
 
         return ResponseEntity.ok(toResponse(provider));
     }

@@ -1,9 +1,12 @@
 package ie.nci.revalue.controller;
 
 import ie.nci.revalue.entity.Transaction;
+import ie.nci.revalue.entity.User;
+import ie.nci.revalue.service.AuthService;
 import ie.nci.revalue.service.ConversionService;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
@@ -14,14 +17,18 @@ import java.time.LocalDateTime;
 public class ConversionController {
 
     private final ConversionService conversionService;
+    private final AuthService authService;
 
-    public ConversionController(ConversionService conversionService) {
+    public ConversionController(
+            ConversionService conversionService,
+            AuthService authService) {
+
         this.conversionService = conversionService;
+        this.authService = authService;
     }
 
     // Data received from the frontend
     public record ConversionRequest(
-            Long userId,
             Long providerId,
             BigDecimal points
     ) {}
@@ -37,10 +44,17 @@ public class ConversionController {
 
     @PostMapping
     public ResponseEntity<ConversionResponse> convertPoints(
-            @RequestBody ConversionRequest request) {
+            @RequestBody ConversionRequest request,
+            Authentication authentication) {
 
+        // Retrieve the authenticated user
+        User user = authService.getAuthenticatedUser(
+                authentication.getName()
+        );
+
+        // Convert points for the authenticated user's wallet
         Transaction transaction = conversionService.convertPoints(
-                request.userId(),
+                user.getId(),
                 request.providerId(),
                 request.points()
         );

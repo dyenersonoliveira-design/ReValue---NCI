@@ -1,3 +1,4 @@
+
 package ie.nci.revalue.service;
 
 import ie.nci.revalue.entity.CreditBatch;
@@ -58,31 +59,48 @@ public class CreditRedemptionService {
             );
         }
 
-        // Expire outdated credits before redemption
+        // Expire outdated credits and acquire the wallet lock
         creditExpirationService.expireCredits(userId);
 
-        // Lock wallet to prevent simultaneous redemptions
+        // Retrieve the wallet already locked by the expiration service
         Wallet wallet = walletRepository
-                .findByUserIdForUpdate(userId)
+                .findByUserId(userId)
                 .orElseThrow(() -> new NoSuchElementException(
                         "Wallet not found."
                 ));
 
+        // Validate stored wallet balance
         if (wallet.getBalance().compareTo(amount) < 0) {
             throw new IllegalStateException(
                     "Insufficient ReValue Credits."
             );
         }
 
-        // Use batches with the earliest expiration first
+        LocalDateTime now = LocalDateTime.now();
+
+        // Retrieve valid batches using FEFO
         List<CreditBatch> batches = creditBatchRepository
                 .findByWalletIdAndExpiresAtAfterOrderByExpiresAtAsc(
                         wallet.getId(),
-                        LocalDateTime.now()
+                        now
                 );
+
+        // Calculate the total available credits
+        BigDecimal availableCredits = batches.stream()
+                .map(CreditBatch::getRemainingAmount)
+                .filter(balance -> balance.compareTo(BigDecimal.ZERO) > 0)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        // Validate active credits before modifying any batch
+        if (availableCredits.compareTo(amount) < 0) {
+            throw new IllegalStateException(
+                    "Insufficient active credit batches."
+            );
+        }
 
         BigDecimal remainingToRedeem = amount;
 
+        // Deduct credits from the earliest expiring batches
         for (CreditBatch batch : batches) {
 
             if (remainingToRedeem.compareTo(BigDecimal.ZERO) == 0) {
@@ -97,20 +115,27 @@ public class CreditRedemptionService {
 
             BigDecimal deduction = available.min(remainingToRedeem);
 
-            batch.setRemainingAmount(available.subtract(deduction));
+            batch.setRemainingAmount(
+                    available.subtract(deduction)
+            );
+
             creditBatchRepository.save(batch);
 
             remainingToRedeem = remainingToRedeem.subtract(deduction);
         }
 
+        // Defensive consistency validation
         if (remainingToRedeem.compareTo(BigDecimal.ZERO) > 0) {
             throw new IllegalStateException(
-                    "Insufficient active credit batches."
+                    "Credit redemption could not be completed."
             );
         }
 
         // Update wallet balance
-        wallet.setBalance(wallet.getBalance().subtract(amount));
+        wallet.setBalance(
+                wallet.getBalance().subtract(amount)
+        );
+
         walletRepository.save(wallet);
 
         // Record redemption transaction

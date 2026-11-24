@@ -1,9 +1,12 @@
 package ie.nci.revalue.controller;
 
 import ie.nci.revalue.entity.Transaction;
+import ie.nci.revalue.entity.User;
+import ie.nci.revalue.service.AuthService;
 import ie.nci.revalue.service.TransactionHistoryService;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
@@ -15,11 +18,14 @@ import java.util.List;
 public class TransactionController {
 
     private final TransactionHistoryService transactionHistoryService;
+    private final AuthService authService;
 
     public TransactionController(
-            TransactionHistoryService transactionHistoryService) {
+            TransactionHistoryService transactionHistoryService,
+            AuthService authService) {
 
         this.transactionHistoryService = transactionHistoryService;
+        this.authService = authService;
     }
 
     // Response data for a single transaction
@@ -41,13 +47,17 @@ public class TransactionController {
         );
     }
 
-    // Retrieve all transactions for a user
-    @GetMapping("/user/{userId}")
+    // Retrieve all transactions for the authenticated user
+    @GetMapping
     public ResponseEntity<List<TransactionResponse>> getHistory(
-            @PathVariable Long userId) {
+            Authentication authentication) {
+
+        User user = authService.getAuthenticatedUser(
+                authentication.getName()
+        );
 
         List<TransactionResponse> history = transactionHistoryService
-                .getTransactionHistory(userId)
+                .getTransactionHistory(user.getId())
                 .stream()
                 .map(this::toResponse)
                 .toList();
@@ -55,14 +65,18 @@ public class TransactionController {
         return ResponseEntity.ok(history);
     }
 
-    // Retrieve transactions filtered by type
-    @GetMapping("/user/{userId}/type/{type}")
+    // Retrieve authenticated user's transactions filtered by type
+    @GetMapping("/type/{type}")
     public ResponseEntity<List<TransactionResponse>> getHistoryByType(
-            @PathVariable Long userId,
-            @PathVariable String type) {
+            @PathVariable String type,
+            Authentication authentication) {
+
+        User user = authService.getAuthenticatedUser(
+                authentication.getName()
+        );
 
         List<TransactionResponse> history = transactionHistoryService
-                .getTransactionsByType(userId, type)
+                .getTransactionsByType(user.getId(), type)
                 .stream()
                 .map(this::toResponse)
                 .toList();

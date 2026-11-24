@@ -8,6 +8,8 @@ import java.time.LocalDateTime;
 @Table(name = "credit_batches")
 public class CreditBatch {
 
+    private static final int CREDIT_VALIDITY_DAYS = 30;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -35,14 +37,11 @@ public class CreditBatch {
     }
 
     // Constructor for creating a new credit batch
-    public CreditBatch(
-            Wallet wallet,
-            BigDecimal amount,
-            LocalDateTime expiresAt) {
+    public CreditBatch(Wallet wallet, BigDecimal amount) {
 
-        if (wallet == null || amount == null || expiresAt == null) {
+        if (wallet == null || amount == null) {
             throw new IllegalArgumentException(
-                    "Wallet, amount and expiration date are required."
+                    "Wallet and amount are required."
             );
         }
 
@@ -56,7 +55,7 @@ public class CreditBatch {
         this.originalAmount = amount;
         this.remainingAmount = amount;
         this.createdAt = LocalDateTime.now();
-        this.expiresAt = expiresAt;
+        this.expiresAt = this.createdAt.plusDays(CREDIT_VALIDITY_DAYS);
     }
 
     // Getters
@@ -86,9 +85,11 @@ public class CreditBatch {
 
     // Setter for remaining credits
     public void setRemainingAmount(BigDecimal remainingAmount) {
+
         if (remainingAmount == null
                 || remainingAmount.compareTo(BigDecimal.ZERO) < 0
                 || remainingAmount.compareTo(originalAmount) > 0) {
+
             throw new IllegalArgumentException(
                     "Remaining amount must be between zero and the original amount."
             );
@@ -96,5 +97,4 @@ public class CreditBatch {
 
         this.remainingAmount = remainingAmount;
     }
-
 }

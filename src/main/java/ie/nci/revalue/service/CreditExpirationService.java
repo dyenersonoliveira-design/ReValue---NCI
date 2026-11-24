@@ -1,3 +1,4 @@
+
 package ie.nci.revalue.service;
 
 import ie.nci.revalue.entity.CreditBatch;
@@ -42,35 +43,39 @@ public class CreditExpirationService {
             );
         }
 
+        // Lock the wallet to prevent concurrent balance updates
         Wallet wallet = walletRepository
                 .findByUserIdForUpdate(userId)
                 .orElseThrow(() -> new NoSuchElementException(
                         "Wallet not found."
                 ));
 
-        List<CreditBatch> batches =
-                creditBatchRepository.findByWalletId(wallet.getId());
-
-        BigDecimal totalExpired = BigDecimal.ZERO;
         LocalDateTime now = LocalDateTime.now();
 
+        // Retrieve only expired batches with remaining credits
+        List<CreditBatch> batches = creditBatchRepository
+                .findByWalletIdAndExpiresAtLessThanEqualAndRemainingAmountGreaterThan(
+                        wallet.getId(),
+                        now,
+                        BigDecimal.ZERO
+                );
+
+        BigDecimal totalExpired = BigDecimal.ZERO;
+
+        // Process expired credit batches
         for (CreditBatch batch : batches) {
 
-            if (!batch.getExpiresAt().isAfter(now)
-                    && batch.getRemainingAmount()
-                    .compareTo(BigDecimal.ZERO) > 0) {
+            BigDecimal expiredAmount =
+                    batch.getRemainingAmount();
 
-                BigDecimal expiredAmount =
-                        batch.getRemainingAmount();
+            totalExpired = totalExpired.add(expiredAmount);
 
-                totalExpired = totalExpired.add(expiredAmount);
+            batch.setRemainingAmount(BigDecimal.ZERO);
 
-                batch.setRemainingAmount(BigDecimal.ZERO);
-
-                creditBatchRepository.save(batch);
-            }
+            creditBatchRepository.save(batch);
         }
 
+        // Update the wallet balance
         if (totalExpired.compareTo(BigDecimal.ZERO) > 0) {
 
             BigDecimal newBalance =
@@ -83,9 +88,9 @@ public class CreditExpirationService {
             }
 
             wallet.setBalance(newBalance);
-
             walletRepository.save(wallet);
 
+            // Record the expiration transaction
             Transaction transaction = new Transaction(
                     wallet,
                     "EXPIRATION",

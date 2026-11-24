@@ -35,3 +35,6 @@ build/
 # Maven generated files
 target/
 ${project.build.directory}/
+
+# macOS system files
+.DS_Store

@@ -108,5 +108,16 @@ public class AuthService {
         return user;
     }
 
+    public User getAuthenticatedUser(String email) {
+
+        return userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new org.springframework.security.core
+                                .userdetails.UsernameNotFoundException(
+                                "Authenticated user not found."
+                        )
+                );
+    }
+
 }
 
