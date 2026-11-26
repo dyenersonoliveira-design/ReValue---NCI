@@ -3,401 +3,855 @@
 <html lang="en">
 
 <head>
-  <!-- ========================================
-       PAGE METADATA
-  ========================================= -->
-
   <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-  <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1.0"
-  >
-
-  <meta
-          name="description"
-          content="ReValue is an academic software project exploring how unused loyalty points can become useful credits again."
-  >
+  <meta name="description"
+        content="Discover the story behind ReValue and learn how loyalty point conversion, digital wallets, credit expiration and simulated reward redemption work.">
 
   <meta name="theme-color" content="#064D43">
 
-  <title>About Us | ReValue</title>
+  <title>About Us — ReValue</title>
 
+  <!-- Fonts -->
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
 
-  <!-- ========================================
-       GOOGLE FONTS
-  ========================================= -->
-
-  <link
-          rel="preconnect"
-          href="https://fonts.googleapis.com"
-  >
-
-  <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossorigin
-  >
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
 
   <link
           href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-  >
+          rel="stylesheet">
 
+  <link rel="icon"
+        href="/images/ui/logo.svg"
+        type="image/svg+xml">
 
-  <!-- ========================================
-       FAVICON
-  ========================================= -->
-
-  <link
-          rel="icon"
-          href="/images/ui/logo.svg"
-          type="image/svg+xml"
-  >
-
-
-  <!-- ========================================
-       STYLESHEETS
-  ========================================= -->
-
-  <link rel="stylesheet" href="/css/style.css">
-
-  <link rel="stylesheet" href="/css/pages.css">
-
-
-  <!-- ========================================
-       JAVASCRIPT
-  ========================================= -->
+  <!-- CSS -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/pages.css">
 
   <script src="/js/main.js" defer></script>
-
 </head>
-
 
 <body>
 
-<!-- ========================================
-     MAIN NAVIGATION
-========================================= -->
+<!-- NAVIGATION -->
+<nav class="top-nav"
+     id="main-nav"
+     aria-label="Main navigation">
 
-<nav
-        class="top-nav"
-        id="main-nav"
-        aria-label="Main navigation"
->
+  <a href="/index.html"
+     class="site-logo"
+     aria-label="ReValue home">
 
-  <!-- Brand Logo -->
-  <a
-          href="/index.html"
-          class="site-logo"
-          aria-label="ReValue home"
-  >
-
-    <img
-            src="/images/ui/logo.svg"
-            alt="ReValue"
-            class="brand-logo"
-            width="160"
-    >
-
+    <img src="/images/ui/logo.svg"
+         alt="ReValue"
+         class="brand-logo"
+         width="160">
   </a>
 
-
-  <!-- Mobile Navigation Button -->
-  <button
-          class="nav-hamburger"
+  <button class="nav-hamburger"
           id="nav-hamburger"
           type="button"
           aria-label="Toggle navigation"
           aria-controls="nav-links"
-          aria-expanded="false"
-  >
+          aria-expanded="false">
 
     <span></span>
     <span></span>
     <span></span>
-
   </button>
 
-
-  <!-- Navigation Links -->
-  <div
-          class="nav-links"
-          id="nav-links"
-  >
-
-    <a href="/index.html">
-      Home
-    </a>
-
-    <a
-            href="/about.html"
-            class="current-page"
-            aria-current="page"
-    >
-      About Us
-    </a>
-
-    <a href="/how-it-works.html">
-      How It Works
-    </a>
-
-    <a href="/rewards.html">
-      Rewards
-    </a>
-
-    <a href="/dashboard.html">
-      Dashboard
-    </a>
-
-    <a href="/login.html">
-      Log In
-    </a>
-
-    <a
-            href="/register.html"
-            class="nav-cta-button"
-    >
-      Get Started
-    </a>
-
+  <div class="nav-links" id="nav-links">
+    <a href="/index.html">Home</a>
+    <a href="/about.html"
+       class="current-page"
+       aria-current="page">About Us</a>
+    <a href="/rewards.html">Explore Rewards</a>
+    <a href="/login.html"
+       class="nav-login">Log In</a>
+    <a href="/register.html"
+       class="nav-cta-button">Get Started</a>
   </div>
-
 </nav>
-
-
-<!-- ========================================
-     MAIN PAGE CONTENT
-========================================= -->
 
 <main>
 
+  <!-- 01. HERO -->
+  <section class="about-hero"
+           aria-labelledby="about-title">
 
-  <!-- ====================================
-       SECTION 01 — OUR STORY
-  ===================================== -->
+    <div class="about-hero-content">
 
-  <header class="inner-hero">
-
-    <!-- Introduction Text -->
-    <div class="inner-hero-copy">
-
-      <p class="section-label">
-        OUR STORY
+      <p class="about-eyebrow">
+        THE STORY BEHIND REVALUE
       </p>
 
-      <h1>
-        We believe in
-        <em>second chances.</em>
+      <h1 id="about-title">
+        A second life for
+        <em>every point.</em>
       </h1>
 
-      <p class="lead">
-        ReValue is an academic software
-        project exploring how unused
-        loyalty points can become useful
-        credits again.
+      <p class="about-hero-description">
+        We believe that loyalty rewards should
+        be easier to understand, manage and use.
+        ReValue explores a different way to
+        give forgotten points new purpose.
+      </p>
+
+      <a href="#our-story"
+         class="about-text-link">
+        Discover our story
+        <span aria-hidden="true">↓</span>
+      </a>
+
+    </div>
+
+    <div class="about-hero-visual"
+         aria-hidden="true">
+
+      <div class="about-orbit about-orbit-one"></div>
+      <div class="about-orbit about-orbit-two"></div>
+
+      <div class="about-hero-emblem">
+        <span>R</span>
+        <small>↗</small>
+      </div>
+
+      <span class="about-visual-caption">
+                RETHINK · REUSE · REVALUE
+            </span>
+
+    </div>
+
+  </section>
+
+  <!-- 02. OUR STORY -->
+  <section class="about-story"
+           id="our-story"
+           aria-labelledby="story-title">
+
+    <div class="about-story-label">
+      <p class="about-eyebrow">
+        01 / OUR STORY
+      </p>
+    </div>
+
+    <div class="about-story-content">
+
+      <h2 id="story-title">
+        Good rewards deserve
+        <em>better possibilities.</em>
+      </h2>
+
+      <p>
+        Loyalty programmes are part of everyday
+        life. People collect points when they
+        shop, travel or use services, but those
+        points are often spread across different
+        accounts and platforms.
+      </p>
+
+      <p>
+        Keeping track of them can be inconvenient.
+        Some rewards may remain unused because
+        people forget about them, find them
+        difficult to manage or do not have enough
+        points to redeem something useful.
+      </p>
+
+      <p>
+        ReValue began with a simple question:
+        what if eligible loyalty points could
+        be converted into a shared credit system,
+        making their value easier to manage?
+      </p>
+
+      <p>
+        That idea became ReValue, a software
+        development project exploring a unified
+        digital wallet for loyalty rewards.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- 03. THE PROBLEM AND SOLUTION -->
+  <section class="about-purpose"
+           aria-labelledby="purpose-title">
+
+    <div class="about-purpose-heading">
+
+      <p class="about-eyebrow">
+        02 / OUR PURPOSE
+      </p>
+
+      <h2 id="purpose-title">
+        Less complexity.
+        <em>More clarity.</em>
+      </h2>
+
+      <p>
+        ReValue is designed around a straightforward
+        idea: make reward management simpler,
+        more transparent and more useful.
       </p>
 
     </div>
 
+    <div class="about-purpose-grid">
 
-    <!-- Editorial Illustration -->
-    <div
-            class="inner-hero-art"
-            aria-hidden="true"
-    >
+      <article class="about-purpose-card">
+        <span class="about-card-number">01</span>
 
-                <span>
-                    R<span class="art-arrow">↗</span>
-                </span>
+        <h3>The challenge</h3>
 
-      <small>
-        GIVE VALUE A SECOND LIFE
-      </small>
+        <p>
+          Loyalty points are often fragmented
+          across separate programmes, each
+          with its own rules, balances and
+          redemption options.
+        </p>
+      </article>
+
+      <article class="about-purpose-card">
+        <span class="about-card-number">02</span>
+
+        <h3>Our approach</h3>
+
+        <p>
+          ReValue explores converting eligible
+          points from simulated loyalty
+          programmes into a common internal
+          currency: ReValue Credits.
+        </p>
+      </article>
+
+      <article class="about-purpose-card">
+        <span class="about-card-number">03</span>
+
+        <h3>The experience</h3>
+
+        <p>
+          A unified digital wallet provides
+          a place to view credit balances,
+          follow conversions and review
+          transaction history.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="about-workflow"
+           id="how-it-works"
+           aria-labelledby="workflow-title">
+
+    <div class="about-workflow-heading">
+
+      <p class="about-eyebrow">
+        03 / HOW IT WORKS
+      </p>
+
+      <h2 id="workflow-title">
+        From forgotten points to
+        <em>new possibilities.</em>
+      </h2>
+
+      <p>
+        Five simple steps.
+        One unified rewards experience.
+      </p>
 
     </div>
 
-  </header>
+    <ol class="about-workflow-list">
 
+      <li class="about-workflow-step">
 
-  <!-- ====================================
-       SECTION 02 — THE IDEA
-  ===================================== -->
+            <span class="about-step-number"
+                  aria-hidden="true">
+                01
+            </span>
 
-  <section
-          class="content-section"
-          aria-label="The ReValue idea"
-  >
+        <div>
 
-    <p class="section-label">
-      THE IDEA
-    </p>
+          <h3>Create your account.</h3>
 
-    <h2 class="section-heading">
-      Less forgotten.
-      <em>More rewarded.</em>
-    </h2>
+          <p>
+            Register with ReValue and access
+            your personal digital wallet.
+            A wallet is created automatically
+            when your account is registered.
+          </p>
 
-    <p class="measure">
-      Loyalty points are spread across
-      programmes, making their value
-      difficult to track. ReValue brings
-      eligible conversions, wallet balances
-      and transactions into one clear
-      experience.
-    </p>
+        </div>
+
+      </li>
+
+      <li class="about-workflow-step">
+
+            <span class="about-step-number"
+                  aria-hidden="true">
+                02
+            </span>
+
+        <div>
+
+          <h3>Explore your loyalty points.</h3>
+
+          <p>
+            Discover different loyalty programmes
+            through the Explore Rewards directory.
+            Within the prototype, users with
+            simulated loyalty accounts can view
+            their available points and conversion
+            rates through their dashboard.
+          </p>
+
+        </div>
+
+      </li>
+
+      <li class="about-workflow-step">
+
+            <span class="about-step-number"
+                  aria-hidden="true">
+                03
+            </span>
+
+        <div>
+
+          <h3>Convert your points.</h3>
+
+          <p>
+            Select an eligible loyalty provider
+            and enter the number of points
+            you wish to convert.
+            ReValue calculates the corresponding
+            credits using the provider's
+            conversion rate.
+          </p>
+
+          <p>
+            Once confirmed, the points are deducted
+            from the simulated loyalty account
+            and the resulting credits are added
+            to your ReValue wallet.
+          </p>
+
+        </div>
+
+      </li>
+
+      <li class="about-workflow-step">
+
+            <span class="about-step-number"
+                  aria-hidden="true">
+                04
+            </span>
+
+        <div>
+
+          <h3>Manage your wallet.</h3>
+
+          <p>
+            View your available ReValue Credits,
+            credits approaching expiration
+            and recent transactions through
+            your personal dashboard.
+          </p>
+
+          <p>
+            Each new batch of converted credits
+            remains valid for 30 days from
+            the date of conversion.
+          </p>
+
+        </div>
+
+      </li>
+
+      <li class="about-workflow-step">
+
+            <span class="about-step-number"
+                  aria-hidden="true">
+                05
+            </span>
+
+        <div>
+
+          <h3>Redeem your credits.</h3>
+
+          <p>
+            Enter the amount of available
+            ReValue Credits you wish to redeem.
+            The system validates your balance,
+            deducts the redeemed credits
+            and records the transaction.
+          </p>
+
+          <p>
+            Redemption is simulated within
+            the academic prototype.
+            No real payments or gift cards
+            are issued.
+          </p>
+
+        </div>
+
+      </li>
+
+    </ol>
 
   </section>
 
 
-  <!-- ====================================
-       SECTION 03 — MISSION, VISION & VALUES
-  ===================================== -->
+  <!-- THE REVALUE ECOSYSTEM -->
+  <section class="about-ecosystem"
+           aria-labelledby="ecosystem-title">
 
-  <section
-          class="content-section tinted"
-          aria-label="Our mission, vision and values"
-  >
+    <div class="about-ecosystem-heading">
 
-    <p class="section-label">
-      WHAT DRIVES US
-    </p>
+      <p class="about-eyebrow">
+        04 / THE REVALUE ECOSYSTEM
+      </p>
 
+      <h2 id="ecosystem-title">
+        Different programmes.
+        <em>One currency.</em>
+      </h2>
 
-    <!-- Editorial Cards -->
-    <div class="editorial-grid">
+      <p>
+        ReValue explores a connected rewards
+        ecosystem where loyalty points can
+        gain new possibilities through
+        a unified internal credit system.
+      </p>
 
+    </div>
 
-      <!-- Mission -->
-      <article class="editorial-card">
+    <div class="about-ecosystem-flow">
 
-                    <span class="card-number">
-                        01
-                    </span>
+      <article class="about-ecosystem-card">
 
-        <h3>
-          Our mission
-        </h3>
+            <span class="about-ecosystem-label">
+                CONVERT POINTS
+            </span>
+
+        <h3>Loyalty Providers</h3>
 
         <p>
-          Make loyalty rewards easier
-          to understand, manage and reuse.
+          Loyalty programmes represent
+          the potential source of points
+          entering the ReValue ecosystem.
         </p>
+
+        <div class="about-ecosystem-brands">
+
+          <span>Tesco</span>
+          <span>Boots</span>
+          <span>Aer Lingus</span>
+          <span>IKEA</span>
+
+        </div>
 
       </article>
 
+      <div class="about-flow-arrow"
+           aria-hidden="true">
+        ↓
+      </div>
 
-      <!-- Vision -->
-      <article class="editorial-card">
+      <article class="about-ecosystem-wallet">
 
-                    <span class="card-number">
-                        02
-                    </span>
+            <span class="about-ecosystem-label">
+                ONE UNIFIED WALLET
+            </span>
 
-        <h3>
-          Our vision
-        </h3>
+        <div class="about-wallet-emblem"
+             aria-hidden="true">
+          R↗
+        </div>
+
+        <h3>ReValue Credits</h3>
 
         <p>
-          Explore a future where everyday
-          rewards have more flexibility
-          and purpose.
+          A common internal unit of value
+          for managing converted rewards.
         </p>
+
+        <span class="about-wallet-currency">
+                RC
+            </span>
 
       </article>
 
+      <div class="about-flow-arrow"
+           aria-hidden="true">
+        ↓
+      </div>
 
-      <!-- Values -->
-      <article class="editorial-card">
+      <article class="about-ecosystem-card">
 
-                    <span class="card-number">
-                        03
-                    </span>
+            <span class="about-ecosystem-label">
+                SPEND CREDITS
+            </span>
 
-        <h3>
-          Our values
-        </h3>
+        <h3>Potential Redemption Partners</h3>
 
         <p>
-          Simplicity, transparency,
-          responsible design and
-          accessible technology.
+          Explore how converted rewards
+          could create new opportunities
+          across different commercial sectors.
         </p>
+
+        <div class="about-ecosystem-brands">
+
+          <span>Amazon</span>
+          <span>Penneys</span>
+          <span>Nike</span>
+          <span>Currys</span>
+
+        </div>
 
       </article>
 
     </div>
 
-  </section>
+    <p class="about-ecosystem-note">
 
+      All featured brands are illustrative examples.
+      ReValue does not claim commercial partnerships,
+      live loyalty-point transfers or real
+      redemption agreements.
 
-  <!-- ====================================
-       SECTION 04 — PROJECT INFORMATION
-  ===================================== -->
-
-  <section
-          class="content-section"
-          aria-label="About the ReValue project"
-  >
-
-    <h2 class="section-heading">
-      Built to
-      <em>rethink rewards.</em>
-    </h2>
-
-    <p class="measure">
-      The current platform is a student
-      prototype, not a live financial
-      service or an official integration
-      with loyalty providers.
     </p>
 
+    <a href="/rewards.html"
+       class="about-ecosystem-link">
 
-    <!-- Call to Action -->
-    <a
-            href="/how-it-works.html"
-            class="main-button"
-    >
-      Explore how it works ↗
+      Explore the rewards directory ↗
+
     </a>
 
+  </section>
+
+
+  <!-- WALLET AND TRANSPARENCY -->
+  <section class="about-transparency"
+           aria-labelledby="transparency-title">
+
+    <div class="about-transparency-heading">
+
+      <p class="about-eyebrow">
+        05 / WALLET &amp; TRANSPARENCY
+      </p>
+
+      <h2 id="transparency-title">
+        Your rewards.
+        <em>Your control.</em>
+      </h2>
+
+      <p>
+        ReValue is designed to make
+        reward management understandable,
+        transparent and accountable.
+      </p>
+
+    </div>
+
+    <div class="about-transparency-grid">
+
+      <article class="about-transparency-card">
+
+            <span class="about-card-number">
+                01 / VALIDITY
+            </span>
+
+        <h3>30-day credit validity.</h3>
+
+        <p>
+          Converted credits are valid
+          for 30 days from conversion.
+          Expired credits are no longer
+          available for redemption.
+        </p>
+
+        <p>
+          The system prioritises credits
+          with the earliest expiration date
+          when processing redemptions.
+        </p>
+
+      </article>
+
+      <article class="about-transparency-card">
+
+            <span class="about-card-number">
+                02 / CONVERSION
+            </span>
+
+        <h3>Transparent conversion rates.</h3>
+
+        <p>
+          Each simulated loyalty provider
+          has a defined conversion rate.
+          The amount of ReValue Credits
+          received depends on the number
+          of points converted and the
+          applicable rate.
+        </p>
+
+        <div class="about-conversion-example">
+
+          <span>Illustrative example</span>
+
+          <strong>
+            200 points × 0.50
+          </strong>
+
+          <strong>
+            = 100 RC
+          </strong>
+
+        </div>
+
+        <p>
+          Actual prototype rates depend
+          on the selected provider.
+        </p>
+
+      </article>
+
+      <article class="about-transparency-card">
+
+            <span class="about-card-number">
+                03 / SECURITY
+            </span>
+
+        <h3>Personal and protected access.</h3>
+
+        <p>
+          ReValue uses authenticated sessions,
+          password hashing and server-side
+          authorisation to protect access
+          to personal accounts and wallets.
+        </p>
+
+        <p>
+          Conversion and redemption requests
+          are validated by the server before
+          changes are applied.
+        </p>
+
+      </article>
+
+      <article class="about-transparency-card">
+
+            <span class="about-card-number">
+                04 / ACCOUNTABILITY
+            </span>
+
+        <h3>A clear transaction history.</h3>
+
+        <p>
+          Conversions, redemptions and
+          credit expirations are recorded
+          as transactions.
+        </p>
+
+        <p>
+          Users can review their activity
+          and understand how their available
+          credit balance changes over time.
+        </p>
+
+      </article>
+
+    </div>
+
+    <p class="about-transparency-note">
+
+      ReValue Credits are internal units used
+      within an academic software prototype.
+      They do not represent real money,
+      deposits or externally transferable funds.
+
+    </p>
+
+  </section>
+
+  <!-- 06. OUR PHILOSOPHY -->
+  <section class="about-philosophy"
+           aria-labelledby="philosophy-title">
+
+    <div class="about-philosophy-intro">
+
+      <p class="about-eyebrow">
+        06 / OUR PHILOSOPHY
+      </p>
+
+      <h2 id="philosophy-title">
+        Rethink.<br>
+        Reuse.<br>
+        <em>ReValue.</em>
+      </h2>
+
+    </div>
+
+    <div class="about-philosophy-items">
+
+      <article>
+        <span>01 / RETHINK</span>
+
+        <h3>See rewards differently.</h3>
+
+        <p>
+          Look beyond individual loyalty
+          programmes and consider how
+          unused points could become
+          more accessible.
+        </p>
+      </article>
+
+      <article>
+        <span>02 / REUSE</span>
+
+        <h3>Make existing value useful.</h3>
+
+        <p>
+          Explore new possibilities for
+          rewards that might otherwise
+          remain forgotten.
+        </p>
+      </article>
+
+      <article>
+        <span>03 / REVALUE</span>
+
+        <h3>Give points a second life.</h3>
+
+        <p>
+          Bring eligible rewards into
+          a clearer system where their
+          value can be tracked and used.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 07. ACADEMIC PROJECT -->
+  <section class="about-project"
+           aria-labelledby="project-title">
+
+    <div class="about-project-visual"
+         aria-hidden="true">
+
+      <div class="about-project-circle">
+        <span>R↗</span>
+      </div>
+
+    </div>
+
+    <div class="about-project-content">
+
+      <p class="about-eyebrow">
+        07 / THE PROJECT
+      </p>
+
+      <h2 id="project-title">
+        Built as an idea.
+        <em>Developed as a prototype.</em>
+      </h2>
+
+      <p>
+        ReValue is an academic software
+        development project created as part
+        of the Higher Diploma in Computing
+        at the National College of Ireland.
+      </p>
+
+      <p>
+        The project explores how a web
+        application can support loyalty-point
+        conversion, a unified digital wallet,
+        transaction tracking and a
+        reward-redemption experience.
+      </p>
+
+      <p>
+        The system uses simulated loyalty
+        providers for development and testing.
+        The brands presented on this website
+        are illustrative examples only.
+        ReValue does not claim any commercial
+        partnerships or live integrations.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- 08. CALL TO ACTION -->
+  <section class="about-cta"
+           aria-labelledby="about-cta-title">
+
+    <p class="about-eyebrow">
+      DISCOVER THE POSSIBILITIES
+    </p>
+
+    <h2 id="about-cta-title">
+      Ready to give your points
+      <em>a second life?</em>
+    </h2>
+
+    <p>
+      Explore how ReValue works and discover
+      a new perspective on loyalty rewards.
+    </p>
+
+    <div class="about-cta-actions">
+
+      <a href="/rewards.html"
+         class="main-button light-button">
+        Explore Rewards ↗
+      </a>
+
+      <a href="/register.html"
+         class="about-cta-secondary">
+        Get Started →
+      </a>
+
+    </div>
   </section>
 
 </main>
 
-
-<!-- ========================================
-     FOOTER
-========================================= -->
-
+<!-- FOOTER -->
 <footer class="site-footer">
 
-  <!-- Footer Brand -->
   <div class="footer-logo-wrap">
-
-    <img
-            src="/images/ui/logo.svg"
-            alt="ReValue"
-            class="footer-brand-logo"
-            width="140"
-    >
-
+    <img src="/images/ui/logo-light.svg"
+         alt="ReValue"
+         class="footer-brand-logo"
+         width="140">
   </div>
 
-
-  <!-- Footer Tagline -->
-  <div>
+  <div class="footer-middle">
     Give Your Points a Second Life.
   </div>
 
-
-  <!-- Copyright -->
-  <div>
+  <div class="footer-right">
     © 2026 ReValue · Academic Project
   </div>
 
 </footer>
 
 </body>
-
 </html>

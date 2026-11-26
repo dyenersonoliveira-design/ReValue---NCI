@@ -3,7 +3,8 @@
  * ReValue - Authentication
  *
  * Handles user login and registration.
- * Uses the API client defined in api.js.
+ * Uses session-based authentication provided
+ * by Spring Security through api.js.
  */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -24,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         authStatus.textContent = message;
+
         authStatus.style.color = isError
             ? "#B42318"
             : "#064D43";
@@ -40,8 +42,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             event.preventDefault();
 
-            const email = document.getElementById("email").value.trim();
-            const password = document.getElementById("password").value;
+            const email = document
+                .getElementById("email").value.trim();
+
+            const password = document
+                .getElementById("password").value;
 
             const submitButton = loginForm.querySelector(
                 'button[type="submit"]'
@@ -53,41 +58,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             try {
 
-                const response = await API.login(email, password);
-
-                /*
-                 * Expected login response:
-                 *
-                 * {
-                 *     token: "...",
-                 *     userId: 1
-                 * }
-                 *
-                 * Confirm the actual response
-                 * structure with the backend.
-                 */
-
-                if (!response || !response.token) {
-                    throw new Error(
-                        "Login succeeded, but no authentication token was returned."
-                    );
-                }
-
-                sessionStorage.setItem(
-                    "revalueToken",
-                    response.token
-                );
-
-                if (response.userId != null) {
-                    sessionStorage.setItem(
-                        "revalueUserId",
-                        String(response.userId)
-                    );
-                }
+                await API.login(email, password);
 
                 showStatus("Login successful. Redirecting...");
 
-                window.location.href = "/dashboard.html";
+                window.location.replace("/dashboard.html");
 
             } catch (error) {
 
@@ -117,20 +92,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
             event.preventDefault();
 
-            const fullName = document.getElementById("fullName").value.trim();
-            const email = document.getElementById("email").value.trim();
-            const password = document.getElementById("password").value;
+            const fullName = document
+                .getElementById("fullName").value.trim();
 
-            const confirmPassword = document.getElementById(
-                "confirmPassword"
-            ).value;
+            const email = document
+                .getElementById("email").value.trim();
+
+            const password = document
+                .getElementById("password").value;
+
+            const confirmPassword = document
+                .getElementById("confirmPassword").value;
 
             const submitButton = registerForm.querySelector(
                 'button[type="submit"]'
             );
 
 
+            // Validate full name.
+
+            if (fullName.length < 2) {
+
+                showStatus(
+                    "Please enter your full name.",
+                    true
+                );
+
+                return;
+            }
+
+
             // Validate matching passwords.
+
             if (password !== confirmPassword) {
 
                 showStatus(
@@ -143,6 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
             // Validate minimum password length.
+
             if (password.length < 8) {
 
                 showStatus(
@@ -160,13 +154,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
             try {
 
-                await API.register(fullName, email, password);
+                await API.register(
+                    fullName,
+                    email,
+                    password
+                );
 
                 showStatus(
                     "Account created successfully. Redirecting to login..."
                 );
 
-                window.location.href = "/login.html";
+                window.location.replace("/login.html");
 
             } catch (error) {
 

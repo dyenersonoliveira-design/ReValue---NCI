@@ -6,19 +6,13 @@
  * - Mobile navigation
  * - Navigation accessibility
  * - Closing the menu after navigation
+ * - Closing the menu when clicking outside
+ * - Responsive navigation state
  */
-
-
-// ========================================
-// MOBILE NAVIGATION
-// ========================================
 
 const menuButton = document.getElementById("nav-hamburger");
 const navLinks = document.getElementById("nav-links");
 
-
-// Initialise navigation only when both
-// elements are available on the page.
 if (menuButton && navLinks) {
 
     /**
@@ -27,67 +21,52 @@ if (menuButton && navLinks) {
      * @param {boolean} isOpen
      */
     function setMenuState(isOpen) {
-
         navLinks.classList.toggle("is-open", isOpen);
 
         menuButton.setAttribute(
             "aria-expanded",
             String(isOpen)
         );
-
     }
 
-
-    // ====================================
-    // TOGGLE MOBILE MENU
-    // ====================================
-
+    // Toggle mobile navigation
     menuButton.addEventListener("click", () => {
-
         const isOpen = navLinks.classList.contains("is-open");
-
         setMenuState(!isOpen);
-
     });
 
-
-    // ====================================
-    // CLOSE MENU AFTER NAVIGATION
-    // ====================================
-
-    const navigationLinks = navLinks.querySelectorAll("a");
-
-    navigationLinks.forEach((link) => {
-
+    // Close menu after selecting a link
+    navLinks.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => {
-
             setMenuState(false);
-
         });
-
     });
 
-
-    // ====================================
-    // CLOSE MENU WITH ESCAPE KEY
-    // ====================================
-
+    // Close menu with Escape
     document.addEventListener("keydown", (event) => {
-
-        if (event.key === "Escape") {
-
-            const isOpen = navLinks.classList.contains("is-open");
-
-            if (isOpen) {
-
-                setMenuState(false);
-
-                menuButton.focus();
-
-            }
-
+        if (
+            event.key === "Escape" &&
+            navLinks.classList.contains("is-open")
+        ) {
+            setMenuState(false);
+            menuButton.focus();
         }
-
     });
 
+    // Close menu when clicking outside
+    document.addEventListener("click", (event) => {
+        const clickedInsideMenu = navLinks.contains(event.target);
+        const clickedMenuButton = menuButton.contains(event.target);
+
+        if (!clickedInsideMenu && !clickedMenuButton) {
+            setMenuState(false);
+        }
+    });
+
+    // Reset mobile menu when switching to desktop
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 850) {
+            setMenuState(false);
+        }
+    });
 }

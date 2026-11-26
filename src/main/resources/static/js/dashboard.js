@@ -3,12 +3,15 @@
  * ReValue - Dashboard
  *
  * Handles:
- * - User session
- * - Wallet balance
- * - Loyalty providers
+ * - Session-based authentication
+ * - User profile
+ * - Digital wallet
+ * - Expiring credits
+ * - Loyalty accounts
  * - Points conversion
+ * - Credit redemption
  * - Transaction history
- * - Logout
+ * - Secure logout
  *
  * Requires api.js.
  */
@@ -20,380 +23,1060 @@ document.addEventListener("DOMContentLoaded", () => {
     // ========================================
 
     const welcomeUser = document.getElementById("welcome-user");
+    const userFullName = document.getElementById("user-full-name");
+    const userEmail = document.getElementById("user-email");
     const dashboardStatus = document.getElementById("dashboard-status");
+
     const walletBalance = document.getElementById("wallet-balance");
+    const expiringCredits = document.getElementById("expiring-credits");
+
+    const loyaltyAccountsList = document.getElementById(
+        "loyalty-accounts-list"
+    );
 
     const convertForm = document.getElementById("convert-form");
     const providerSelect = document.getElementById("provider-id");
     const pointsInput = document.getElementById("points");
+    const convertButton = document.getElementById("convert-button");
     const convertStatus = document.getElementById("convert-status");
 
-    const transactionsList = document.getElementById("transactions-list");
+    const availablePoints = document.getElementById("available-points");
+    const conversionRate = document.getElementById("conversion-rate");
+    const estimatedCredits = document.getElementById("estimated-credits");
+
+    const redeemForm = document.getElementById("redeem-form");
+    const redeemAmount = document.getElementById("redeem-amount");
+    const redeemButton = document.getElementById("redeem-button");
+    const redeemStatus = document.getElementById("redeem-status");
+
+    const redeemAvailableBalance = document.getElementById(
+        "redeem-available-balance"
+    );
+
+    const transactionFilter = document.getElementById(
+        "transaction-filter"
+    );
+
+    const transactionsList = document.getElementById(
+        "transactions-list"
+    );
+
+    const transactionsStatus = document.getElementById(
+        "transactions-status"
+    );
+
     const logoutButton = document.getElementById("logout-button");
 
 
     // ========================================
-    // SESSION
+    // DASHBOARD STATE
     // ========================================
 
-    const token = sessionStorage.getItem("revalueToken");
-    const userId = sessionStorage.getItem("revalueUserId");
-
-    function clearSession() {
-        sessionStorage.removeItem("revalueToken");
-        sessionStorage.removeItem("revalueUserId");
-    }
-
-    function redirectToLogin() {
-        window.location.replace("/login.html");
-    }
+    let loyaltyAccounts = [];
+    let currentBalance = null;
+    let operationInProgress = false;
+    let transactionRequestId = 0;
 
 
     // ========================================
-    // STATUS MESSAGES
+    // HELPER FUNCTIONS
     // ========================================
 
     function setStatus(element, message, isError = false) {
 
-        if (!element) {
-            return;
-        }
-
         element.textContent = message;
+
         element.style.color = isError
             ? "#B42318"
             : "#064D43";
     }
 
 
-    // ========================================
-    // FORMAT CREDITS
-    // ========================================
+    function createElement(tag, className, text) {
+
+        const element = document.createElement(tag);
+
+        if (className) {
+            element.className = className;
+        }
+
+        if (text != null) {
+            element.textContent = text;
+        }
+
+        return element;
+    }
+
+
+    function formatNumber(value) {
+
+        if (value == null || !Number.isFinite(Number(value))) {
+            return "—";
+        }
+
+        return new Intl.NumberFormat("en-IE", {
+
+            maximumFractionDigits: 2
+
+        }).format(Number(value));
+    }
+
 
     function formatCredits(value) {
 
-        const amount = Number(value);
-
-        if (!Number.isFinite(amount)) {
+        if (value == null || !Number.isFinite(Number(value))) {
             return "— RC";
         }
 
-        return `${new Intl.NumberFormat("en-IE", {
+        return new Intl.NumberFormat("en-IE", {
+
+            minimumFractionDigits: 2,
             maximumFractionDigits: 2
-        }).format(amount)} RC`;
+
+        }).format(Number(value)) + " RC";
+    }
+
+
+    function formatDate(value) {
+
+        if (!value) {
+            return "Date unavailable";
+        }
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return "Date unavailable";
+        }
+
+        return new Intl.DateTimeFormat("en-IE", {
+
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+
+        }).format(date);
+    }
+
+
+    function showEmptyState(container, message) {
+
+        container.replaceChildren(
+
+            createElement(
+                "p",
+                "dashboard-empty-state",
+                message
+            )
+
+        );
+    }
+
+
+    function handleError(element, error, fallbackMessage) {
+
+        if (error.status === 401) {
+
+            window.location.replace("/login.html");
+
+            return;
+        }
+
+        setStatus(
+            element,
+            error.message || fallbackMessage,
+            true
+        );
+    }
+
+
+    function isValidAmount(value) {
+
+        return /^\d+(\.\d{1,2})?$/.test(value)
+            && Number.isFinite(Number(value))
+            && Number(value) > 0;
     }
 
 
     // ========================================
-    // LOAD WALLET
+    // USER PROFILE AND SESSION
+    // ========================================
+
+    async function loadUser() {
+
+        const user = await API.me();
+
+        const firstName = user.fullName.trim().split(/\s+/)[0];
+
+        welcomeUser.textContent = `${firstName}.`;
+
+        userFullName.textContent = user.fullName;
+
+        userEmail.textContent = user.email;
+    }
+
+
+    // ========================================
+    // DIGITAL WALLET
     // ========================================
 
     async function loadWallet() {
 
-        setStatus(dashboardStatus, "Loading your wallet...");
+        currentBalance = null;
 
         try {
 
-            const data = await API.dashboard(userId);
+            const wallet = await API.dashboard();
 
-            /*
-             * The response field names below are
-             * provisional until we inspect the
-             * actual backend response.
-             */
+            currentBalance = Number(wallet.availableBalance);
 
-            const balance =
-                data?.balance ??
-                data?.walletBalance ??
-                data?.availableBalance ??
-                data?.credits;
+            walletBalance.textContent = formatCredits(
+                wallet.availableBalance
+            );
 
-            walletBalance.textContent = formatCredits(balance);
+            expiringCredits.textContent = formatCredits(
+                wallet.expiringCredits
+            );
 
-            const name =
-                data?.fullName ??
-                data?.userName ??
-                data?.name;
-
-            if (name && welcomeUser) {
-                welcomeUser.textContent = `WELCOME, ${name}`;
-            }
-
-            setStatus(dashboardStatus, "");
+            redeemAvailableBalance.textContent = formatCredits(
+                wallet.availableBalance
+            );
 
         } catch (error) {
 
             walletBalance.textContent = "— RC";
 
-            setStatus(
-                dashboardStatus,
-                error.message || "Unable to load your wallet.",
-                true
-            );
+            expiringCredits.textContent = "— RC";
+
+            redeemAvailableBalance.textContent = "— RC";
+
+            throw error;
+
+        } finally {
+
+            updateActionControls();
 
         }
     }
 
 
     // ========================================
-    // LOAD TRANSACTIONS
+    // LOYALTY ACCOUNTS
     // ========================================
 
-    async function loadTransactions() {
+    function renderLoyaltyAccounts() {
 
-        if (!transactionsList) {
+        loyaltyAccountsList.replaceChildren();
+
+        if (loyaltyAccounts.length === 0) {
+
+            showEmptyState(
+
+                loyaltyAccountsList,
+
+                "No loyalty accounts are currently associated "
+                + "with your ReValue account."
+
+            );
+
             return;
         }
 
-        transactionsList.textContent = "Loading transactions...";
+
+        loyaltyAccounts.forEach((account) => {
+
+            const card = createElement(
+                "article",
+                "loyalty-account-card"
+            );
+
+            const status = createElement(
+
+                "span",
+
+                account.active
+                    ? "loyalty-account-status"
+                    : "loyalty-account-status inactive",
+
+                account.active
+                    ? "Active account"
+                    : "Inactive account"
+
+            );
+
+            const name = createElement(
+                "h3",
+                "",
+                account.providerName
+            );
+
+            const description = createElement(
+                "p",
+                "",
+                account.providerDescription || ""
+            );
+
+            const metrics = createElement(
+                "div",
+                "loyalty-account-metrics"
+            );
+
+            metrics.append(
+
+                createElement(
+                    "span",
+                    "",
+                    "Available points"
+                ),
+
+                createElement(
+                    "strong",
+                    "",
+                    formatNumber(account.pointsBalance)
+                ),
+
+                createElement(
+                    "span",
+                    "",
+                    "Estimated credits"
+                ),
+
+                createElement(
+                    "strong",
+                    "",
+                    formatCredits(account.estimatedCredits)
+                )
+
+            );
+
+            card.append(
+                status,
+                name,
+                description,
+                metrics
+            );
+
+            loyaltyAccountsList.appendChild(card);
+
+        });
+    }
+
+
+    function populateProviderSelect() {
+
+        const previousSelection = providerSelect.value;
+
+        providerSelect.replaceChildren();
+
+        const eligibleAccounts = loyaltyAccounts.filter(
+
+            account =>
+                account.active
+                && Number(account.pointsBalance) > 0
+                && Number(account.conversionRate) > 0
+
+        );
+
+        providerSelect.appendChild(
+
+            new Option(
+
+                eligibleAccounts.length > 0
+                    ? "Select a loyalty account"
+                    : "No eligible accounts available",
+
+                ""
+
+            )
+
+        );
+
+
+        eligibleAccounts.forEach((account) => {
+
+            const label =
+                `${account.providerName} — `
+                + `${formatNumber(account.pointsBalance)} points`;
+
+            providerSelect.appendChild(
+
+                new Option(
+                    label,
+                    String(account.providerId)
+                )
+
+            );
+
+        });
+
+
+        if (eligibleAccounts.some(
+
+            account =>
+                String(account.providerId) === previousSelection
+
+        )) {
+
+            providerSelect.value = previousSelection;
+
+        }
+
+        updateConversionPreview();
+    }
+
+
+    async function loadLoyaltyAccounts() {
 
         try {
 
-            const response = await API.transactions(userId);
+            loyaltyAccounts = await API.loyaltyAccounts();
 
-            const transactions = Array.isArray(response)
-                ? response
-                : response?.transactions ?? [];
+            renderLoyaltyAccounts();
+
+            populateProviderSelect();
+
+        } catch (error) {
+
+            loyaltyAccounts = [];
+
+            showEmptyState(
+                loyaltyAccountsList,
+                "Unable to load your loyalty accounts."
+            );
+
+            populateProviderSelect();
+
+            throw error;
+        }
+    }
+
+
+    // ========================================
+    // CONVERSION PREVIEW
+    // ========================================
+
+    function getSelectedAccount() {
+
+        return loyaltyAccounts.find(
+
+            account =>
+                String(account.providerId) === providerSelect.value
+                && account.active
+                && Number(account.pointsBalance) > 0
+                && Number(account.conversionRate) > 0
+
+        );
+    }
+
+
+    function updateConversionPreview() {
+
+        const account = getSelectedAccount();
+
+        if (!account) {
+
+            availablePoints.textContent = "—";
+
+            conversionRate.textContent = "—";
+
+            estimatedCredits.textContent = "— RC";
+
+            pointsInput.removeAttribute("max");
+
+            updateActionControls();
+
+            return;
+        }
+
+        availablePoints.textContent = formatNumber(
+            account.pointsBalance
+        );
+
+        conversionRate.textContent =
+
+            `${new Intl.NumberFormat("en-IE", {
+                maximumFractionDigits: 8
+            }).format(Number(account.conversionRate))} RC / point`;
+
+        pointsInput.max = account.pointsBalance;
+
+        const points = Number(pointsInput.value);
+
+        estimatedCredits.textContent = formatCredits(
+
+            points > 0
+                ? points * Number(account.conversionRate)
+                : 0
+
+        );
+
+        updateActionControls();
+    }
+
+
+    function updateActionControls() {
+
+        const hasEligibleAccounts = loyaltyAccounts.some(
+
+            account =>
+                account.active
+                && Number(account.pointsBalance) > 0
+                && Number(account.conversionRate) > 0
+
+        );
+
+        const selectedAccount = getSelectedAccount();
+
+        const canRedeem =
+            Number.isFinite(currentBalance)
+            && currentBalance > 0;
+
+        providerSelect.disabled =
+            operationInProgress || !hasEligibleAccounts;
+
+        pointsInput.disabled =
+            operationInProgress || !selectedAccount;
+
+        convertButton.disabled =
+            operationInProgress || !selectedAccount;
+
+        redeemAmount.disabled =
+            operationInProgress || !canRedeem;
+
+        redeemButton.disabled =
+            operationInProgress || !canRedeem;
+
+        logoutButton.disabled = operationInProgress;
+
+        if (canRedeem) {
+
+            redeemAmount.max = currentBalance;
+
+        } else {
+
+            redeemAmount.removeAttribute("max");
+
+        }
+    }
+
+
+    providerSelect.addEventListener("change", () => {
+
+        pointsInput.value = "";
+
+        setStatus(convertStatus, "");
+
+        updateConversionPreview();
+
+    });
+
+
+    pointsInput.addEventListener(
+
+        "input",
+
+        updateConversionPreview
+
+    );
+
+
+    // ========================================
+    // TRANSACTION HISTORY
+    // ========================================
+
+    function transactionLabel(type) {
+
+        const labels = {
+
+            CONVERSION: "Points conversion",
+
+            REDEMPTION: "Credit redemption",
+
+            EXPIRATION: "Credit expiration"
+
+        };
+
+        return labels[type] || type || "Transaction";
+    }
+
+
+    async function loadTransactions() {
+
+        const requestId = ++transactionRequestId;
+
+        setStatus(
+            transactionsStatus,
+            "Loading transactions..."
+        );
+
+        try {
+
+            const type = transactionFilter.value;
+
+            const transactions = type === "ALL"
+
+                ? await API.transactions()
+
+                : await API.transactionsByType(type);
+
+
+            // Ignore outdated filter responses.
+
+            if (requestId !== transactionRequestId) {
+                return;
+            }
 
             transactionsList.replaceChildren();
 
             if (transactions.length === 0) {
-                transactionsList.textContent =
-                    "No transactions available yet.";
+
+                showEmptyState(
+
+                    transactionsList,
+
+                    "No transactions available for this selection."
+
+                );
+
+                setStatus(transactionsStatus, "");
+
                 return;
             }
 
-            const list = document.createElement("ul");
-            list.className = "transaction-list";
+
+            const list = createElement(
+                "ul",
+                "transaction-list"
+            );
+
 
             transactions.forEach((transaction) => {
 
-                const item = document.createElement("li");
-                item.className = "transaction-item";
-
-                const description = document.createElement("span");
-
-                description.textContent =
-                    transaction.description ??
-                    transaction.type ??
-                    "Transaction";
-
-                const amount = document.createElement("strong");
-
-                amount.textContent = formatCredits(
-                    transaction.amount ??
-                    transaction.credits ??
-                    transaction.creditAmount
+                const item = createElement(
+                    "li",
+                    "transaction-item"
                 );
 
-                item.append(description, amount);
+                const details = createElement(
+                    "div",
+                    "transaction-details"
+                );
+
+                details.append(
+
+                    createElement(
+                        "strong",
+                        "",
+                        transactionLabel(transaction.type)
+                    ),
+
+                    createElement(
+                        "span",
+                        "transaction-date",
+                        formatDate(transaction.createdAt)
+                    )
+
+                );
+
+
+                const amount = Number(transaction.amount);
+
+                let amountClass = "transaction-amount";
+
+                if (transaction.type === "EXPIRATION") {
+
+                    amountClass += " expired";
+
+                } else if (amount > 0) {
+
+                    amountClass += " positive";
+
+                } else if (amount < 0) {
+
+                    amountClass += " negative";
+
+                }
+
+
+                const amountText =
+
+                    (amount > 0 ? "+" : "")
+                    + formatCredits(transaction.amount);
+
+
+                const amountElement = createElement(
+
+                    "strong",
+
+                    amountClass,
+
+                    amountText
+
+                );
+
+
+                item.append(details, amountElement);
+
                 list.appendChild(item);
 
             });
 
+
             transactionsList.appendChild(list);
+
+            setStatus(transactionsStatus, "");
 
         } catch (error) {
 
-            setStatus(
+            if (requestId !== transactionRequestId) {
+                return;
+            }
+
+            showEmptyState(
                 transactionsList,
-                error.message || "Unable to load transactions.",
-                true
+                "Transaction history unavailable."
+            );
+
+            handleError(
+
+                transactionsStatus,
+
+                error,
+
+                "Unable to load transactions."
+
             );
 
         }
     }
 
 
+    transactionFilter.addEventListener(
+
+        "change",
+
+        loadTransactions
+
+    );
+
+
     // ========================================
-    // LOAD LOYALTY PROVIDERS
+    // REFRESH DASHBOARD DATA
     // ========================================
 
-    async function loadProviders() {
+    async function refreshDashboard() {
 
-        if (!providerSelect) {
+        const results = await Promise.allSettled([
+
+            loadWallet(),
+
+            loadLoyaltyAccounts(),
+
+            loadTransactions()
+
+        ]);
+
+        const failures = results.filter(
+
+            result => result.status === "rejected"
+
+        );
+
+        if (failures.some(
+
+            result => result.reason.status === 401
+
+        )) {
+
+            window.location.replace("/login.html");
+
             return;
         }
 
-        providerSelect.replaceChildren();
-
-        const placeholder = document.createElement("option");
-        placeholder.value = "";
-        placeholder.textContent = "Select a provider";
-
-        providerSelect.appendChild(placeholder);
-
-        /*
-         * The current API client does not yet
-         * define a provider-listing method.
-         *
-         * Do not guess an endpoint here.
-         */
-
-        if (typeof API.providers !== "function") {
-
-            placeholder.textContent =
-                "Providers unavailable";
+        if (failures.length > 0) {
 
             setStatus(
-                convertStatus,
-                "Provider API integration is not configured yet.",
+
+                dashboardStatus,
+
+                "Some dashboard information could not be loaded. "
+                + "Please refresh the page.",
+
                 true
+
+            );
+
+        } else {
+
+            setStatus(dashboardStatus, "");
+
+        }
+
+        updateActionControls();
+    }
+
+
+    // ========================================
+    // POINTS CONVERSION
+    // ========================================
+
+    convertForm.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        if (operationInProgress) {
+            return;
+        }
+
+        const account = getSelectedAccount();
+
+        const points = Number(pointsInput.value);
+
+
+        if (!account) {
+
+            setStatus(
+
+                convertStatus,
+
+                "Please select an eligible loyalty account.",
+
+                true
+
             );
 
             return;
         }
+
+
+        if (!isValidAmount(pointsInput.value)) {
+
+            setStatus(
+
+                convertStatus,
+
+                "Please enter a valid amount with up to "
+                + "two decimal places.",
+
+                true
+
+            );
+
+            return;
+        }
+
+
+        if (points > Number(account.pointsBalance)) {
+
+            setStatus(
+
+                convertStatus,
+
+                "You do not have enough loyalty points.",
+
+                true
+
+            );
+
+            return;
+        }
+
+
+        operationInProgress = true;
+
+        updateActionControls();
+
+        setStatus(
+            convertStatus,
+            "Converting your points..."
+        );
+
 
         try {
 
-            const response = await API.providers();
+            const response = await API.convert(
 
-            const providers = Array.isArray(response)
-                ? response
-                : response?.providers ?? [];
+                Number(account.providerId),
 
-            providers.forEach((provider) => {
+                points
 
-                const option = document.createElement("option");
+            );
 
-                option.value =
-                    provider.id ??
-                    provider.providerId ??
-                    "";
+            pointsInput.value = "";
 
-                option.textContent =
-                    provider.name ??
-                    provider.providerName ??
-                    "Unnamed provider";
+            setStatus(
 
-                providerSelect.appendChild(option);
+                convertStatus,
 
-            });
+                `Conversion successful. `
+                + `${formatCredits(response.credits)} added to your wallet.`
+
+            );
+
+            await refreshDashboard();
 
         } catch (error) {
 
-            setStatus(
+            handleError(
+
                 convertStatus,
-                error.message || "Unable to load providers.",
+
+                error,
+
+                "Unable to convert points."
+
+            );
+
+        } finally {
+
+            operationInProgress = false;
+
+            updateConversionPreview();
+
+        }
+
+    });
+
+
+    // ========================================
+    // CREDIT REDEMPTION
+    // ========================================
+
+    redeemForm.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        if (operationInProgress) {
+            return;
+        }
+
+        const amount = Number(redeemAmount.value);
+
+
+        if (!isValidAmount(redeemAmount.value)) {
+
+            setStatus(
+
+                redeemStatus,
+
+                "Please enter a valid credit amount.",
+
                 true
+
+            );
+
+            return;
+        }
+
+
+        if (currentBalance == null || amount > currentBalance) {
+
+            setStatus(
+
+                redeemStatus,
+
+                "Insufficient ReValue Credits.",
+
+                true
+
+            );
+
+            return;
+        }
+
+
+        operationInProgress = true;
+
+        updateActionControls();
+
+        setStatus(
+            redeemStatus,
+            "Redeeming your credits..."
+        );
+
+
+        try {
+
+            await API.redeem(amount);
+
+            redeemAmount.value = "";
+
+            setStatus(
+
+                redeemStatus,
+
+                `${formatCredits(amount)} redeemed successfully.`
+
+            );
+
+            await refreshDashboard();
+
+        } catch (error) {
+
+            handleError(
+
+                redeemStatus,
+
+                error,
+
+                "Unable to redeem credits."
+
+            );
+
+        } finally {
+
+            operationInProgress = false;
+
+            updateActionControls();
+
+        }
+
+    });
+
+
+    // ========================================
+    // SECURE LOGOUT
+    // ========================================
+
+    logoutButton.addEventListener("click", async () => {
+
+        if (operationInProgress) {
+            return;
+        }
+
+        operationInProgress = true;
+
+        updateActionControls();
+
+        setStatus(dashboardStatus, "Signing out...");
+
+        try {
+
+            await API.logout();
+
+            window.location.replace("/login.html");
+
+        } catch (error) {
+
+            operationInProgress = false;
+
+            updateActionControls();
+
+            handleError(
+
+                dashboardStatus,
+
+                error,
+
+                "Unable to log out. Please try again."
+
             );
 
         }
-    }
 
-
-    // ========================================
-    // CONVERT LOYALTY POINTS
-    // ========================================
-
-    if (convertForm) {
-
-        convertForm.addEventListener("submit", async (event) => {
-
-            event.preventDefault();
-
-            const providerId = providerSelect.value;
-            const points = Number(pointsInput.value);
-
-            if (!providerId) {
-
-                setStatus(
-                    convertStatus,
-                    "Please select a loyalty provider.",
-                    true
-                );
-
-                return;
-            }
-
-            if (!Number.isSafeInteger(points) || points <= 0) {
-
-                setStatus(
-                    convertStatus,
-                    "Please enter a valid number of points.",
-                    true
-                );
-
-                return;
-            }
-
-            /*
-             * The conversion endpoint must be
-             * confirmed against ConversionController.
-             */
-
-            if (typeof API.convert !== "function") {
-
-                setStatus(
-                    convertStatus,
-                    "Conversion API integration is not configured yet.",
-                    true
-                );
-
-                return;
-            }
-
-            const submitButton = convertForm.querySelector(
-                'button[type="submit"]'
-            );
-
-            submitButton.disabled = true;
-
-            setStatus(convertStatus, "Converting your points...");
-
-            try {
-
-                await API.convert({
-                    userId,
-                    providerId,
-                    points
-                });
-
-                setStatus(
-                    convertStatus,
-                    "Points converted successfully."
-                );
-
-                pointsInput.value = "";
-
-                await Promise.all([
-                    loadWallet(),
-                    loadTransactions()
-                ]);
-
-            } catch (error) {
-
-                setStatus(
-                    convertStatus,
-                    error.message || "Unable to convert points.",
-                    true
-                );
-
-            } finally {
-
-                submitButton.disabled = false;
-
-            }
-
-        });
-
-    }
-
-
-    // ========================================
-    // LOGOUT
-    // ========================================
-
-    if (logoutButton) {
-
-        logoutButton.addEventListener("click", () => {
-
-            clearSession();
-            redirectToLogin();
-
-        });
-
-    }
+    });
 
 
     // ========================================
@@ -402,24 +1085,47 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function initialiseDashboard() {
 
-        if (!token || !userId) {
+        operationInProgress = true;
+
+        updateActionControls();
+
+        setStatus(
+            dashboardStatus,
+            "Checking your session..."
+        );
+
+        try {
+
+            await loadUser();
 
             setStatus(
                 dashboardStatus,
-                "Your session has expired. Redirecting..."
+                "Loading your dashboard..."
             );
 
-            redirectToLogin();
-            return;
+            await refreshDashboard();
+
+        } catch (error) {
+
+            handleError(
+
+                dashboardStatus,
+
+                error,
+
+                "Unable to initialise your dashboard."
+
+            );
+
+        } finally {
+
+            operationInProgress = false;
+
+            updateActionControls();
+
         }
-
-        await Promise.all([
-            loadWallet(),
-            loadTransactions(),
-            loadProviders()
-        ]);
-
     }
+
 
     initialiseDashboard();
 

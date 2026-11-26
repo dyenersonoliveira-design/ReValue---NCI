@@ -3,395 +3,354 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- PAGE METADATA -->
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-  <meta name="description"
-        content="Explore the ReValue rewards ecosystem, discover potential partners and learn how loyalty points can become ReValue Credits.">
-  <meta name="theme-color" content="#064D43">
+    <meta name="description"
+          content="Explore loyalty programmes and redemption possibilities in the ReValue ecosystem.">
 
-  <title>Explore Rewards | ReValue</title>
+    <meta name="theme-color" content="#064D43">
 
-  <!-- Fonts and branding -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+    <title>Explore Rewards | ReValue</title>
 
-  <link rel="icon" href="/images/ui/logo.svg" type="image/svg+xml">
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
 
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/pages.css">
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
 
-  <!-- JavaScript -->
-  <script src="/js/main.js" defer></script>
-  <script src="/js/api.js" defer></script>
-  <script src="/js/rewards.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- FAVICON -->
+    <link rel="icon"
+          href="/images/ui/logo.svg"
+          type="image/svg+xml">
+
+    <!-- STYLESHEETS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/pages.css">
+
+    <!-- JAVASCRIPT -->
+    <script src="/js/main.js" defer></script>
+    <script src="/js/rewards.js" defer></script>
 </head>
 
 <body>
 
-<!-- MAIN NAVIGATION -->
-<nav class="top-nav" id="main-nav" aria-label="Main navigation">
+<!-- ========================================
+     MAIN NAVIGATION
+========================================= -->
 
-  <a href="/index.html" class="site-logo" aria-label="ReValue home">
-    <img src="/images/ui/logo.svg"
-         alt="ReValue"
-         class="brand-logo"
-         width="160">
-  </a>
+<nav class="top-nav"
+     id="main-nav"
+     aria-label="Main navigation">
 
-  <button class="nav-hamburger"
-          id="nav-hamburger"
-          type="button"
-          aria-label="Toggle navigation"
-          aria-controls="nav-links"
-          aria-expanded="false">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
+    <a href="/index.html"
+       class="site-logo"
+       aria-label="ReValue home">
 
-  <div class="nav-links" id="nav-links">
-    <a href="/index.html">Home</a>
-    <a href="/index.html#section-about">About Us</a>
-    <a href="/rewards.html"
-       class="current-page"
-       aria-current="page">Explore Rewards</a>
-    <a href="/login.html" class="nav-login">Log In</a>
-    <a href="/register.html" class="nav-cta-button">Get Started</a>
-  </div>
+        <img src="/images/ui/logo.svg"
+             alt="ReValue"
+             class="brand-logo"
+             width="160">
+    </a>
 
+    <!-- Mobile Navigation -->
+    <button class="nav-hamburger"
+            id="nav-hamburger"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-controls="nav-links"
+            aria-expanded="false">
+
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Navigation Links -->
+    <div class="nav-links" id="nav-links">
+
+        <a href="/index.html">
+            Home
+        </a>
+
+        <a href="/about.html">
+            About Us
+        </a>
+
+        <a href="/rewards.html"
+           class="current-page"
+           aria-current="page">
+            Explore Rewards
+        </a>
+
+        <a href="/login.html"
+           class="nav-login">
+            Log In
+        </a>
+
+        <a href="/register.html"
+           class="nav-cta-button">
+            Get Started
+        </a>
+
+    </div>
 </nav>
 
-<main>
+<main class="rewards-page" id="main-content">
 
-  <!-- SECTION 01 — INTRODUCTION -->
-  <header class="inner-hero">
+    <!-- ====================================
+         SECTION 01 — HERO
+    ===================================== -->
 
-    <div class="inner-hero-copy">
-      <p class="section-label">REWARDS, REIMAGINED</p>
+    <header class="inner-hero">
 
-      <h1>
-        Make more of
-        <em>every point.</em>
-      </h1>
+        <div class="inner-hero-copy">
 
-      <p class="lead">
-        Discover how ReValue brings eligible loyalty
-        rewards into one simpler experience, from
-        converting points to managing credits and
-        exploring new possibilities.
-      </p>
+            <p class="section-label">
+                THE REVALUE ECOSYSTEM
+            </p>
 
-      <a href="#how-it-works" class="main-button">
-        Discover how it works ↗
-      </a>
-    </div>
+            <h1>
+                More ways to earn.
+                <em>More ways to spend.</em>
+            </h1>
 
-    <div class="inner-hero-art" aria-hidden="true">
-      <span>R<span class="art-arrow">↗</span></span>
-      <small>GIVE VALUE A SECOND LIFE</small>
-    </div>
+            <p class="lead">
+                Discover loyalty programmes and explore
+                new possibilities for your ReValue Credits.
+            </p>
 
-  </header>
+            <a class="main-button"
+               href="#rewards-directory">
+                Explore programmes ↗
+            </a>
 
-  <!-- SECTION 02 — HOW IT WORKS -->
-  <section class="content-section tinted"
-           id="how-it-works"
-           aria-label="How ReValue works">
+        </div>
 
-    <div class="section-top">
-      <div>
-        <p class="section-label">THREE SIMPLE STEPS</p>
-        <h2 class="section-heading">
-          How it <em>works.</em>
+        <div class="inner-hero-art"
+             aria-hidden="true">
+
+            <span>
+                R<span class="art-arrow">↗</span>
+            </span>
+
+            <small>
+                GIVE VALUE A SECOND LIFE
+            </small>
+
+        </div>
+
+    </header>
+
+    <!-- ====================================
+         SECTION 02 — REWARDS DIRECTORY
+    ===================================== -->
+
+    <section class="content-section tinted"
+             id="rewards-directory"
+             aria-labelledby="directory-title">
+
+        <p class="section-label">
+            REWARDS DIRECTORY
+        </p>
+
+        <h2 class="section-heading"
+            id="directory-title">
+
+            Discover your
+            <em>possibilities.</em>
+
         </h2>
-      </div>
-    </div>
 
-    <p class="lead">
-      ReValue explores a straightforward way to turn
-      eligible loyalty points into credits that can
-      be managed from one convenient dashboard.
-    </p>
-
-    <div class="editorial-grid">
-
-      <article class="editorial-card">
-        <p class="section-label">01 / CONVERT</p>
-        <h3>Choose your programme</h3>
-        <p>
-          Explore the loyalty programmes configured
-          in ReValue and select an eligible provider
-          to begin converting your points.
+        <p class="lead">
+            Explore loyalty programmes from recognised
+            brands and discover potential destinations
+            for your ReValue Credits.
         </p>
-      </article>
 
-      <article class="editorial-card">
-        <p class="section-label">02 / COLLECT</p>
-        <h3>Build your wallet</h3>
-        <p>
-          Converted points become ReValue Credits,
-          allowing you to see your available balance
-          and review your transaction history.
-        </p>
-      </article>
+        <!-- REWARD TYPE SELECTION -->
 
-      <article class="editorial-card">
-        <p class="section-label">03 / EXPLORE</p>
-        <h3>Give rewards new purpose</h3>
-        <p>
-          Explore how a unified rewards experience
-          could support future redemption options
-          as the platform develops.
-        </p>
-      </article>
+        <div class="rewards-modes"
+             role="group"
+             aria-label="Reward type">
 
-    </div>
-  </section>
+            <button type="button"
+                    data-mode="convert"
+                    aria-pressed="true">
 
-  <!-- SECTION 03 — POTENTIAL REWARD PARTNERS -->
-  <section class="content-section partner-section"
-           id="partners"
-           aria-label="Potential reward partners">
+                <strong>Convert Points</strong>
 
-    <div class="section-top">
-      <div>
-        <p class="section-label">THE REVALUE ECOSYSTEM</p>
-        <h2 class="section-heading">
-          Discover a world of
-          <em>possibilities.</em>
-        </h2>
-      </div>
-    </div>
-
-    <p class="lead">
-      From everyday essentials to travel and lifestyle,
-      explore the brands and businesses ReValue could
-      connect with in the future.
-    </p>
-
-    <!-- Frontend-only category filters -->
-    <div class="partner-filters"
-         role="group"
-         aria-label="Filter partners by category">
-
-      <button type="button"
-              class="partner-filter active"
-              data-category="all"
-              aria-pressed="true">All</button>
-
-      <button type="button"
-              class="partner-filter"
-              data-category="shopping"
-              aria-pressed="false">Shopping</button>
-
-      <button type="button"
-              class="partner-filter"
-              data-category="travel"
-              aria-pressed="false">Travel</button>
-
-      <button type="button"
-              class="partner-filter"
-              data-category="food"
-              aria-pressed="false">Food &amp; Coffee</button>
-
-      <button type="button"
-              class="partner-filter"
-              data-category="beauty"
-              aria-pressed="false">Beauty</button>
-
-      <button type="button"
-              class="partner-filter"
-              data-category="local"
-              aria-pressed="false">Local</button>
-
-    </div>
-
-    <!-- Demonstration partner cards -->
-    <div class="partner-grid" id="partner-grid">
-
-      <article class="partner-card" data-category="shopping">
-        <span class="partner-brand tesco">TESCO</span>
-        <h3>Everyday essentials</h3>
-        <p>Groceries &amp; Supermarkets</p>
-      </article>
-
-      <article class="partner-card" data-category="shopping">
-        <span class="partner-brand zara">ZARA</span>
-        <h3>Style and lifestyle</h3>
-        <p>Fashion &amp; Retail</p>
-      </article>
-
-      <article class="partner-card" data-category="travel">
-        <span class="partner-brand ryanair">Ryanair</span>
-        <h3>Travel further</h3>
-        <p>Airlines &amp; Travel</p>
-      </article>
-
-      <article class="partner-card" data-category="travel">
-        <span class="partner-brand aerlingus">Aer Lingus</span>
-        <h3>Discover new places</h3>
-        <p>Airlines &amp; Travel</p>
-      </article>
-
-      <article class="partner-card" data-category="beauty">
-        <span class="partner-brand boots">boots</span>
-        <h3>Feel your best</h3>
-        <p>Beauty &amp; Wellness</p>
-      </article>
-
-      <article class="partner-card" data-category="food">
-        <span class="partner-brand costa">COSTA</span>
-        <h3>Everyday moments</h3>
-        <p>Coffee &amp; Lifestyle</p>
-      </article>
-
-      <article class="partner-card" data-category="shopping">
-        <span class="partner-brand penneys">PENNEYS</span>
-        <h3>More everyday style</h3>
-        <p>Fashion &amp; Retail</p>
-      </article>
-
-      <article class="partner-card partner-local"
-               data-category="local">
-                <span class="partner-brand local">
-                    LOCAL FAVOURITES
+                <span>
+                    Where your points could come from.
                 </span>
-        <h3>Support local businesses</h3>
-        <p>Independent shops &amp; cafés</p>
-      </article>
 
-    </div>
+            </button>
 
-    <p class="footnote">
-      Illustrative target brands only. No commercial
-      affiliation, integration or redemption availability
-      is implied.
-    </p>
+            <button type="button"
+                    data-mode="spend"
+                    aria-pressed="false">
 
-  </section>
+                <strong>Spend Credits</strong>
 
-  <!-- SECTION 04 — LOYALTY PROGRAMMES -->
-  <section class="content-section"
-           id="loyalty-programmes"
-           aria-label="Available loyalty programmes">
+                <span>
+                    Where your credits could be used.
+                </span>
 
-    <div class="section-top">
+            </button>
 
-      <div>
-        <p class="section-label">AVAILABLE PROGRAMMES</p>
+        </div>
 
-        <h2 class="section-heading">
-          Explore loyalty
-          <em>providers.</em>
+        <!-- SEARCH AND CATEGORY FILTER -->
+
+        <div class="rewards-controls">
+
+            <div>
+
+                <label for="rewards-search">
+                    Search brands or programmes
+                </label>
+
+                <input id="rewards-search"
+                       type="search"
+                       placeholder="e.g. Tesco, Boots, AerClub">
+
+            </div>
+
+            <div>
+
+                <label for="rewards-category">
+                    Category
+                </label>
+
+                <select id="rewards-category">
+
+                    <option value="All">
+                        All categories
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <!-- RESULTS STATUS -->
+
+        <p id="rewards-status"
+           role="status"
+           aria-live="polite">
+        </p>
+
+        <!-- DYNAMIC REWARD CARDS -->
+
+        <div id="rewards-grid"
+             class="rewards-grid">
+        </div>
+
+        <noscript>
+
+            <p>
+                Please enable JavaScript to browse
+                the rewards catalogue.
+            </p>
+
+        </noscript>
+
+        <!-- ACADEMIC DISCLAIMER -->
+
+        <p class="footnote">
+
+            ReValue is an academic project.
+            Featured brands and loyalty programmes
+            are presented for illustrative purposes.
+            No commercial affiliation, live point
+            transfers or real gift card issuance
+            is implied.
+
+        </p>
+
+    </section>
+
+    <!-- ====================================
+         SECTION 03 — CALL TO ACTION
+    ===================================== -->
+
+    <section class="content-section"
+             aria-labelledby="rewards-cta-title">
+
+        <p class="section-label">
+            YOUR REWARDS, YOUR VALUE
+        </p>
+
+        <h2 class="section-heading"
+            id="rewards-cta-title">
+
+            Give your points
+            <em>a second life.</em>
+
         </h2>
-      </div>
 
-      <button class="outline-button"
-              id="reload-providers"
-              type="button">
-        Refresh providers
-      </button>
+        <p class="lead">
 
-    </div>
+            Discover how ReValue brings loyalty points,
+            digital credits and new redemption possibilities
+            together in one platform.
 
-    <p class="lead">
-      Discover the loyalty programmes configured
-      in our prototype. Provider information is
-      retrieved from the ReValue backend when available.
-    </p>
+        </p>
 
-    <p class="status-line"
-       id="providers-status"
-       role="status"
-       aria-live="polite">
-      Loading providers…
-    </p>
+        <a class="main-button"
+           href="/about.html">
 
-    <div class="editorial-grid" id="providers-list"></div>
+            About ReValue ↗
 
-    <p class="footnote">
-      ReValue is an academic prototype. Provider listings
-      do not represent confirmed commercial partnerships,
-      and redemption options may not yet be implemented.
-    </p>
+        </a>
 
-  </section>
+        <a class="rewards-about-link"
+           href="/register.html">
 
-  <!-- SECTION 05 — GET STARTED -->
-  <section class="content-section tinted"
-           aria-label="Get started with ReValue">
+            Create your account ↗
 
-    <div class="measure">
-      <p class="section-label">YOUR REWARDS, YOUR VALUE</p>
+        </a>
 
-      <h2 class="section-heading">
-        Ready to give your points
-        <em>a second life?</em>
-      </h2>
-
-      <p class="lead">
-        Create an account to explore the ReValue
-        experience and manage your rewards
-        from one place.
-      </p>
-
-      <a href="/register.html" class="main-button">
-        Get Started ↗
-      </a>
-    </div>
-
-  </section>
+    </section>
 
 </main>
 
-<!-- FOOTER -->
+<!-- ========================================
+     FOOTER
+========================================= -->
+
 <footer class="site-footer">
 
-  <div class="footer-logo-wrap">
-    <img src="/images/ui/logo-light.svg"
-         alt="ReValue"
-         class="footer-brand-logo"
-         width="140">
-  </div>
+    <div class="footer-logo-wrap">
 
-  <div class="footer-middle">
-    Give Your Points a Second Life.
-  </div>
+        <img src="/images/ui/logo-light.svg"
+             alt="ReValue"
+             class="footer-brand-logo"
+             width="140">
 
-  <div class="footer-right">
-    © 2026 ReValue · Academic Project
-  </div>
+    </div>
+
+    <div class="footer-middle">
+
+        Give Your Points a Second Life.
+
+    </div>
+
+    <div class="footer-right">
+
+        © 2026 ReValue · Academic Project
+
+    </div>
 
 </footer>
-
-<!-- Frontend-only partner filtering -->
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const filters = document.querySelectorAll(".partner-filter");
-    const cards = document.querySelectorAll(".partner-card");
-
-    filters.forEach(button => {
-      button.addEventListener("click", () => {
-        const category = button.dataset.category;
-
-        filters.forEach(filter => {
-          const selected = filter === button;
-          filter.classList.toggle("active", selected);
-          filter.setAttribute("aria-pressed", String(selected));
-        });
-
-        cards.forEach(card => {
-          card.hidden = category !== "all" &&
-                  card.dataset.category !== category;
-        });
-      });
-    });
-  });
-</script>
 
 </body>
 </html>

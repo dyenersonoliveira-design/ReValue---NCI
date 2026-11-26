@@ -1,57 +1,30 @@
-
 /* ========================================
    REVALUE — GLOBAL STYLES
-   Premium Editorial Fintech Design
-
-   Brand:
-   Emerald: #064D43
-   Cobalt:  #2254BA
-   Ivory:   #F7F8F2
-======================================== */
-
-
-/* ========================================
-   01. GLOBAL DESIGN TOKENS
 ======================================== */
 
 :root {
-
-    /* Primary Brand Colours */
     --forest: #064D43;
     --deep: #043C34;
     --cream: #F7F8F2;
     --sage: #F7F8F2;
     --lime: #2254BA;
 
-    /* Semantic Colours */
     --emerald: #064D43;
     --cobalt: #2254BA;
     --ivory: #F7F8F2;
 
-    /* Typography Colours */
     --ink: #064D43;
     --muted: rgba(6, 77, 67, 0.72);
-
-    /* Borders */
     --border: rgba(6, 77, 67, 0.16);
 
-    /* Typography */
     --serif: "Libre Baskerville", Georgia, serif;
     --sans: "Inter", Arial, sans-serif;
-
-    /* Layout */
     --nav-height: 86px;
-
 }
 
+/* RESET */
 
-/* ========================================
-   02. CSS RESET
-======================================== */
-
-*,
-*::before,
-*::after {
+*, *::before, *::after {
     box-sizing: border-box;
 }
 
@@ -61,14 +34,11 @@ html {
 
 body {
     margin: 0;
-
     color: var(--ink);
     background: var(--cream);
-
     font-family: var(--sans);
     font-size: 14px;
     line-height: 1.6;
-
     -webkit-font-smoothing: antialiased;
 }
 
@@ -77,10 +47,7 @@ a {
     text-decoration: none;
 }
 
-button,
-input,
-select,
-textarea {
+button, input, select, textarea {
     font: inherit;
 }
 
@@ -93,12 +60,7 @@ img {
     max-width: 100%;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1, h2, h3, h4, h5, h6 {
     overflow-wrap: break-word;
 }
 
@@ -107,45 +69,29 @@ h6 {
     outline-offset: 3px;
 }
 
-
-/* ========================================
-   03. MAIN NAVIGATION
-======================================== */
+/* NAVIGATION */
 
 .top-nav {
     position: sticky;
     top: 0;
     z-index: 50;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-
     height: var(--nav-height);
-
     padding: 0 clamp(22px, 5vw, 84px);
-
     background: rgba(247, 248, 242, 0.97);
-
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-
     border-bottom: 1px solid var(--border);
 }
-
-
-/* ========================================
-   04. BRAND LOGO
-======================================== */
 
 .site-logo {
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
-
     color: var(--emerald);
-    text-decoration: none;
 }
 
 .brand-logo {
@@ -155,16 +101,10 @@ h6 {
     max-width: 100%;
 }
 
-/*
- * Legacy wordmark styles retained for
- * compatibility with older HTML markup.
- */
-
 .logo-text {
     color: var(--emerald);
     font-family: var(--serif);
     font-size: 27px;
-    font-weight: 400;
     letter-spacing: -0.04em;
 }
 
@@ -172,17 +112,10 @@ h6 {
     color: var(--cobalt);
 }
 
-
-/* ========================================
-   05. DESKTOP NAVIGATION LINKS
-======================================== */
-
 .nav-links {
     display: flex;
     align-items: center;
     gap: clamp(14px, 1.8vw, 32px);
-
-    font-family: var(--sans);
     font-size: 13px;
     font-weight: 500;
 }
@@ -191,19 +124,16 @@ h6 {
     transition: color 0.2s ease;
 }
 
-.nav-links > a:not(.nav-cta-button):hover {
+.nav-links > a:not(.nav-cta-button):hover,
+.nav-links > a.current-page:not(.nav-cta-button) {
     color: var(--cobalt);
 }
 
 .nav-links > a.current-page:not(.nav-cta-button) {
-    color: var(--cobalt);
     font-weight: 700;
 }
 
-
-/* ========================================
-   06. PRIMARY BUTTONS
-======================================== */
+/* BUTTONS */
 
 .nav-cta-button,
 .main-button {
@@ -211,23 +141,15 @@ h6 {
     align-items: center;
     justify-content: center;
     gap: 20px;
-
     padding: 17px 25px;
-
     color: var(--ivory) !important;
     background: var(--emerald);
-
     border: 1px solid transparent;
     border-radius: 3px;
-
-    font-family: var(--sans);
     font-size: 13px;
     font-weight: 600;
     line-height: 1.4;
     text-align: center;
-
-    text-decoration: none;
-
     transition:
             background 0.2s ease,
             transform 0.2s ease,
@@ -243,7 +165,6 @@ h6 {
 .nav-cta-button:hover {
     color: var(--ivory) !important;
     background: var(--cobalt);
-
     transform: translateY(-2px);
 }
 
@@ -259,44 +180,27 @@ h6 {
     transform: none;
 }
 
-
-/* ========================================
-   07. MOBILE NAVIGATION BUTTON
-======================================== */
+/* MOBILE MENU */
 
 .nav-hamburger {
     display: none;
-
     width: 40px;
     height: 40px;
-
     padding: 8px;
-
     border: 0;
     background: transparent;
-
-    cursor: pointer;
 }
 
 .nav-hamburger span {
     display: block;
-
     width: 100%;
     height: 2px;
-
     margin: 6px 0;
-
     background: var(--emerald);
-
-    transition:
-            transform 0.2s ease,
-            opacity 0.2s ease;
+    transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-
-/* ========================================
-   08. SHARED PAGE LAYOUT
-======================================== */
+/* SHARED SECTIONS */
 
 .page-section {
     scroll-margin-top: var(--nav-height);
@@ -307,19 +211,12 @@ h6 {
     transform: none;
 }
 
-
-/* ========================================
-   09. SECTION LABELS
-======================================== */
-
 .section-label,
 .hero-eyebrow,
 .story-preview-label,
 .philosophy-label,
 .ingredients-cta-label {
     color: var(--cobalt);
-
-    font-family: var(--sans);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.16em;
@@ -327,16 +224,9 @@ h6 {
     text-transform: uppercase;
 }
 
-
-/* ========================================
-   10. EDITORIAL SECTION HEADINGS
-======================================== */
-
 .section-heading {
     margin: 14px 0;
-
     color: var(--emerald);
-
     font-family: var(--serif);
     font-size: clamp(35px, 4.2vw, 62px);
     font-weight: 400;
@@ -350,29 +240,19 @@ h6 {
     font-weight: 400;
 }
 
-
-/* ========================================
-   11. FOOTER
-======================================== */
+/* FOOTER */
 
 .site-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-
     padding: 34px clamp(22px, 5vw, 84px);
-
     color: var(--ivory);
     background: var(--emerald);
-
-    font-family: var(--sans);
     font-size: 12px;
     line-height: 1.6;
 }
-
-
-/* Footer Logo */
 
 .footer-logo-wrap {
     display: flex;
@@ -387,16 +267,10 @@ h6 {
     max-width: 100%;
 }
 
-/*
- * Legacy footer wordmark styles.
- */
-
 .footer-logo-text {
     color: var(--ivory);
-
     font-family: var(--serif);
     font-size: 22px;
-    font-weight: 400;
     letter-spacing: -0.04em;
 }
 
@@ -404,13 +278,14 @@ h6 {
     color: var(--ivory);
 }
 
+.philosophy-section .philosophy-label,
+.ingredients-cta-preview .ingredients-cta-label {
+    color: var(--ivory);
+}
 
-/* ========================================
-   12. RESPONSIVE — TABLET & MOBILE
-======================================== */
+/* RESPONSIVE */
 
 @media (max-width: 850px) {
-
     :root {
         --nav-height: 74px;
     }
@@ -431,22 +306,16 @@ h6 {
 
     .nav-links {
         display: none;
-
         position: absolute;
         top: var(--nav-height);
         left: 0;
         right: 0;
-
         flex-direction: column;
         align-items: stretch;
         gap: 12px;
-
         padding: 22px;
-
         background: var(--ivory);
-
         border-bottom: 1px solid var(--border);
-
         box-shadow: 0 15px 25px rgba(6, 77, 67, 0.08);
     }
 
@@ -467,20 +336,9 @@ h6 {
         flex-wrap: wrap;
         gap: 20px;
     }
-
-    .page-section {
-        scroll-margin-top: var(--nav-height);
-    }
-
 }
 
-
-/* ========================================
-   13. RESPONSIVE — SMALL PHONES
-======================================== */
-
 @media (max-width: 480px) {
-
     .top-nav {
         padding: 0 18px;
     }
@@ -492,206 +350,22 @@ h6 {
     .site-footer {
         flex-direction: column;
         align-items: flex-start;
-
         padding: 32px 22px;
     }
 
     .footer-brand-logo {
         width: 130px;
     }
-
 }
 
-
-/* ========================================
-   14. REDUCED MOTION ACCESSIBILITY
-======================================== */
-
 @media (prefers-reduced-motion: reduce) {
-
     html {
         scroll-behavior: auto;
     }
 
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
-
-
-    /* REVALUE — PARTNER SHOWCASE */
-
-    .partner-section {
-        background: #F7F8F2;
-    }
-
-    .partner-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 18px;
-        margin: 36px 0 24px;
-    }
-
-    .partner-card {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        min-height: 230px;
-        padding: 26px 18px;
-        text-align: center;
-        background: #FFFFFF;
-        border: 1px solid rgba(6, 77, 67, 0.14);
-        border-radius: 14px;
-        transition: transform 0.25s ease,
-        box-shadow 0.25s ease,
-        border-color 0.25s ease;
-    }
-
-    .partner-card:hover {
-        transform: translateY(-5px);
-        border-color: #2254BA;
-        box-shadow: 0 14px 35px rgba(6, 77, 67, 0.09);
-    }
-
-    .partner-brand {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 90px;
-        max-width: 100%;
-        margin-bottom: 18px;
-        font-size: clamp(22px, 2.5vw, 32px);
-        line-height: 1.15;
-        text-align: center;
-        overflow-wrap: anywhere;
-    }
-
-    .partner-card h3 {
-        margin: 0 0 7px;
-        font-family: "Inter", sans-serif;
-        font-size: 14px;
-        font-weight: 600;
-        color: #064D43;
-    }
-
-    .partner-card p {
-        margin: 0;
-        font-size: 12px;
-        color: rgba(6, 77, 67, 0.65);
-    }
-
-    /* Brand-inspired typography and colours */
-    .tesco {
-        color: #D71920;
-        font-family: Arial, sans-serif;
-        font-weight: 800;
-        letter-spacing: 2px;
-    }
-
-    .zara {
-        color: #151515;
-        font-family: "Times New Roman", serif;
-        font-weight: 400;
-        letter-spacing: -3px;
-        font-size: 42px;
-    }
-
-    .ryanair {
-        color: #003A70;
-        font-family: Arial, sans-serif;
-        font-weight: 800;
-        font-style: italic;
-    }
-
-    .aerlingus {
-        color: #006B5B;
-        font-family: Arial, sans-serif;
-        font-weight: 700;
-        letter-spacing: -1px;
-    }
-
-    .boots {
-        color: #184290;
-        font-family: Georgia, serif;
-        font-weight: 700;
-        font-style: italic;
-        font-size: 42px;
-    }
-
-    .costa {
-        color: #6A1832;
-        font-family: Georgia, serif;
-        font-weight: 700;
-        letter-spacing: 2px;
-    }
-
-    .penneys {
-        color: #1A526F;
-        font-family: Arial, sans-serif;
-        font-weight: 800;
-        letter-spacing: 2px;
-    }
-
-    .partner-local {
-        background: #064D43;
-    }
-
-    .partner-local .local {
-        color: #F7F8F2;
-        font-family: "Libre Baskerville", serif;
-        font-size: 23px;
-        line-height: 1.4;
-    }
-
-    .partner-local h3,
-    .partner-local p {
-        color: #F7F8F2;
-    }
-
-    /* Responsive layout */
-    @media (max-width: 1050px) {
-        .partner-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-    }
-
-    @media (max-width: 520px) {
-        .partner-grid {
-            gap: 12px;
-        }
-
-        .partner-card {
-            min-height: 190px;
-            padding: 18px 12px;
-        }
-
-        .partner-brand {
-            font-size: 24px;
-        }
-
-        .zara,
-        .boots {
-            font-size: 32px;
-        }
-
-        .partner-card h3 {
-            font-size: 12px;
-        }
-
-        .partner-card p {
-            font-size: 11px;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .partner-card {
-            transition: none;
-        }
-    }
-
-
 }
