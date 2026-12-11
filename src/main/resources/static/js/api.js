@@ -351,13 +351,66 @@ const API = {
     /**
      * Retrieves transactions filtered by type.
      */
+
     transactionsByType(type) {
 
         return this.request(
-
             `/api/transactions/type/${encodeURIComponent(type)}`
-
         );
+
+    },
+
+    // ========================================
+    // ADMIN PROFILE
+    // ========================================
+
+    /**
+     * Retrieves registered regular users.
+     */
+    adminUsers() {
+
+        return this.request("/api/admin/users");
+
+    },
+
+    /**
+     * Retrieves active loyalty providers
+     * for administrative point allocation.
+     */
+    adminProviders() {
+
+        return this.request("/api/admin/providers");
+
+    },
+
+    /**
+     * Allocates simulated loyalty points
+     * to a selected user.
+     */
+    allocatePoints(userId, providerId, points, reason) {
+
+        return this.request("/api/admin/points/allocate", {
+
+            method: "POST",
+
+            body: JSON.stringify({
+                userId,
+                providerId,
+                points,
+                reason
+            })
+
+        });
+
+    },
+
+    /**
+     * Retrieves recent administrative
+     * point allocation history.
+     */
+    adminAllocations() {
+
+        return this.request("/api/admin/allocations");
 
     }
 

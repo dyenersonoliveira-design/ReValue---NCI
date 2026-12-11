@@ -108,7 +108,13 @@ public class SecurityConfig {
                                 "/api/auth/login"
                         ).permitAll()
 
-                        // Protected dashboard
+                        // Administrator pages and endpoints
+                        .requestMatchers(
+                                "/admin-profile.html",
+                                "/api/admin/**"
+                        ).hasRole("ADMIN")
+
+                        // Protected user dashboard
                         .requestMatchers(
                                 "/dashboard.html"
                         ).authenticated()

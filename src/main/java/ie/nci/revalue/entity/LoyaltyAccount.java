@@ -133,4 +133,19 @@ public class LoyaltyAccount {
 
         setPointsBalance(pointsBalance.subtract(points));
     }
+    // Add loyalty points to an existing account
+    public void addPoints(BigDecimal points) {
+
+        if (points == null
+                || points.signum() <= 0
+                || points.scale() > 2) {
+
+            throw new IllegalArgumentException(
+                    "Points must be a positive amount "
+                            + "with up to two decimal places."
+            );
+        }
+
+        setPointsBalance(pointsBalance.add(points));
+    }
 }

@@ -56,15 +56,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
             showStatus("Signing in...");
 
+
             try {
 
                 await API.login(email, password);
 
+                // Retrieve the authenticated user's profile.
+                const user = await API.me();
+
                 showStatus("Login successful. Redirecting...");
 
-                window.location.replace("/dashboard.html");
+                // Redirect according to the authenticated user's role.
+                if (user.role === "ADMIN") {
+
+                    window.location.replace("/admin-profile.html");
+
+                } else if (user.role === "USER") {
+
+                    window.location.replace("/dashboard.html");
+
+                } else {
+
+                    throw new Error("Unrecognised user role.");
+
+                }
 
             } catch (error) {
+
 
                 showStatus(
                     error.message || "Unable to log in.",

@@ -1,0 +1,613 @@
+
+/**
+ * ReValue - Admin Profile
+ *
+ * Extends the existing ReValue design system
+ * with administrative interface components.
+ *
+ * Requires style.css and pages.css.
+ */
+
+
+/* ========================================
+   ADMIN PROFILE LAYOUT
+======================================== */
+
+.admin-profile-page {
+
+    --admin-green: #064D43;
+    --admin-green-light: #E7EDE4;
+    --admin-border: rgba(6, 77, 67, 0.15);
+    --admin-muted: #64746E;
+    --admin-white: #FFFFFF;
+
+}
+
+.admin-profile-page .admin-main {
+
+    min-width: 0;
+
+}
+
+
+/* ========================================
+   ADMINISTRATOR ACCOUNT
+======================================== */
+
+.admin-profile-page .admin-role-badge {
+
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+
+    width: fit-content;
+
+    margin-top: 12px;
+    padding: 6px 12px;
+
+    background: var(--admin-green-light);
+    color: var(--admin-green);
+
+    border-radius: 20px;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+
+}
+
+.admin-profile-page #admin-email {
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ========================================
+   ADMINISTRATIVE OVERVIEW
+======================================== */
+
+.admin-profile-page .admin-overview-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+
+}
+
+.admin-profile-page .admin-stat-card {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    min-width: 0;
+
+    padding: 28px;
+
+}
+
+.admin-profile-page .admin-stat-value {
+
+    display: block;
+
+    font-family: "Libre Baskerville", Georgia, serif;
+
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    color: var(--admin-green);
+
+}
+
+.admin-profile-page .admin-stat-card p {
+
+    margin: 0;
+
+    font-size: 0.9rem;
+    line-height: 1.6;
+
+    color: var(--admin-muted);
+
+}
+
+
+/* ========================================
+   POINT ALLOCATION LAYOUT
+======================================== */
+
+.admin-profile-page .admin-allocation-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.2fr)
+        minmax(0, 1fr);
+
+    gap: 24px;
+
+    align-items: start;
+
+}
+
+.admin-profile-page .admin-allocation-grid > article {
+
+    min-width: 0;
+
+}
+
+.admin-profile-page .admin-allocation-grid
+.dashboard-action-card {
+
+    padding: 32px;
+
+}
+
+
+/* ========================================
+   ALLOCATION FORM
+======================================== */
+
+.admin-profile-page #allocation-form {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin-top: 24px;
+
+}
+
+.admin-profile-page #allocation-form label {
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    color: var(--admin-green);
+
+}
+
+.admin-profile-page #allocation-form input,
+.admin-profile-page #allocation-form select,
+.admin-profile-page #allocation-form textarea {
+
+    box-sizing: border-box;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 13px 15px;
+
+    border: 1px solid var(--admin-border);
+    border-radius: 8px;
+
+    background: var(--admin-white);
+
+    color: var(--admin-green);
+
+    font-family: inherit;
+    font-size: 0.95rem;
+
+    line-height: 1.5;
+
+    transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
+
+}
+
+.admin-profile-page #allocation-form textarea {
+
+    min-height: 120px;
+
+    resize: vertical;
+
+}
+
+.admin-profile-page #allocation-form input:focus,
+.admin-profile-page #allocation-form select:focus,
+.admin-profile-page #allocation-form textarea:focus {
+
+    outline: none;
+
+    border-color: var(--admin-green);
+
+    box-shadow: 0 0 0 3px rgba(6, 77, 67, 0.12);
+
+}
+
+.admin-profile-page #allocation-form input:disabled,
+.admin-profile-page #allocation-form select:disabled,
+.admin-profile-page #allocation-form textarea:disabled {
+
+    background: #F1F3F0;
+
+    cursor: not-allowed;
+
+    opacity: 0.75;
+
+}
+
+.admin-profile-page #reason-help {
+
+    margin: 0;
+
+    font-size: 0.8rem;
+
+    color: var(--admin-muted);
+
+}
+
+.admin-profile-page #allocation-button {
+
+    width: 100%;
+
+    margin-top: 8px;
+
+}
+
+.admin-profile-page button:disabled {
+
+    cursor: not-allowed;
+
+    opacity: 0.55;
+
+}
+
+.admin-profile-page button:focus-visible {
+
+    outline: 2px solid var(--admin-green);
+    outline-offset: 4px;
+
+}
+
+
+/* ========================================
+   ADMINISTRATIVE GUIDELINES
+======================================== */
+
+.admin-profile-page .admin-guidelines {
+
+    padding: 32px;
+
+}
+
+.admin-profile-page .admin-guidelines-list {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+    padding-left: 20px;
+
+    margin: 24px 0;
+
+    line-height: 1.6;
+
+    font-size: 0.95rem;
+
+}
+
+.admin-profile-page .admin-guidelines-list li::marker {
+
+    color: var(--admin-green);
+
+}
+
+.admin-profile-page .admin-information {
+
+    padding: 20px;
+
+    margin-top: 24px;
+
+    border: 1px solid var(--admin-border);
+    border-radius: 10px;
+
+    background: var(--admin-green-light);
+
+}
+
+.admin-profile-page .admin-information strong {
+
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--admin-green);
+
+    font-size: 0.95rem;
+
+}
+
+.admin-profile-page .admin-information p {
+
+    margin: 0 0 12px;
+
+    font-size: 0.85rem;
+
+    line-height: 1.7;
+
+}
+
+.admin-profile-page .admin-information p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+/* ========================================
+   ALLOCATION HISTORY TOOLBAR
+======================================== */
+
+.admin-profile-page .admin-history-toolbar {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid var(--admin-border);
+
+}
+
+.admin-profile-page .admin-history-toolbar strong {
+
+    color: var(--admin-green);
+
+    font-size: 1rem;
+
+}
+
+.admin-profile-page #refresh-allocations-button {
+
+    white-space: nowrap;
+
+}
+
+
+/* ========================================
+   ALLOCATION HISTORY LIST
+======================================== */
+
+.admin-profile-page .admin-allocation-list {
+
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+
+}
+
+.admin-profile-page .admin-allocation-item {
+
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    padding: 24px 0;
+
+    border-bottom: 1px solid var(--admin-border);
+
+}
+
+.admin-profile-page .admin-allocation-item:last-child {
+
+    border-bottom: none;
+
+}
+
+.admin-profile-page .admin-allocation-details {
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    gap: 6px;
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+
+}
+
+.admin-profile-page .admin-allocation-user {
+
+    font-size: 1rem;
+    font-weight: 700;
+
+    color: var(--admin-green);
+
+}
+
+.admin-profile-page .admin-allocation-provider {
+
+    font-size: 0.9rem;
+    font-weight: 500;
+
+}
+
+.admin-profile-page .admin-allocation-reason {
+
+    margin: 6px 0;
+
+    font-size: 0.9rem;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+}
+
+.admin-profile-page .admin-allocation-meta {
+
+    font-size: 0.78rem;
+
+    color: var(--admin-muted);
+
+}
+
+.admin-profile-page .admin-allocation-amount {
+
+    flex-shrink: 0;
+
+    font-size: 1.1rem;
+    font-weight: 700;
+
+    color: var(--admin-green);
+
+    white-space: nowrap;
+
+}
+
+.admin-profile-page .admin-allocations-list
+.dashboard-empty-state {
+
+    padding: 24px 0;
+
+}
+
+
+/* ========================================
+   STATUS MESSAGES
+======================================== */
+
+.admin-profile-page #admin-status,
+.admin-profile-page #allocation-status,
+.admin-profile-page #history-status {
+
+    overflow-wrap: anywhere;
+
+    line-height: 1.6;
+
+}
+
+.admin-profile-page #allocation-status {
+
+    margin-bottom: 0;
+
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN — TABLET
+======================================== */
+
+@media (max-width: 900px) {
+
+    .admin-profile-page .admin-allocation-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .admin-profile-page .admin-overview-grid {
+
+        gap: 16px;
+
+    }
+
+    .admin-profile-page .admin-stat-card {
+
+        padding: 20px;
+
+    }
+
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN — MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .admin-profile-page .admin-overview-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .admin-profile-page .admin-stat-card {
+
+        padding: 24px;
+
+    }
+
+    .admin-profile-page .admin-allocation-grid
+    .dashboard-action-card,
+
+    .admin-profile-page .admin-guidelines {
+
+        padding: 20px;
+
+    }
+
+    .admin-profile-page .admin-history-toolbar {
+
+        align-items: stretch;
+        flex-direction: column;
+
+    }
+
+    .admin-profile-page #refresh-allocations-button {
+
+        width: 100%;
+
+    }
+
+    .admin-profile-page .admin-allocation-item {
+
+        flex-direction: column;
+
+        gap: 12px;
+
+    }
+
+    .admin-profile-page .admin-allocation-amount {
+
+        align-self: flex-start;
+
+    }
+
+    .admin-profile-page .admin-information {
+
+        padding: 16px;
+
+    }
+
+}
+
+
+/* ========================================
+   ACCESSIBILITY — REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-profile-page #allocation-form input,
+    .admin-profile-page #allocation-form select,
+    .admin-profile-page #allocation-form textarea {
+
+        transition: none;
+
+    }
+
+}

@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <!-- ========================================
+       PAGE METADATA
+  ========================================= -->
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+        content="ReValue administrative profile for simulated loyalty point allocation and activity monitoring.">
+
+  <meta name="theme-color" content="#064D43">
+
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Admin Profile | ReValue</title>
+
+
+  <!-- ========================================
+       GOOGLE FONTS
+  ========================================= -->
+
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+
+  <!-- ========================================
+       FAVICON AND STYLESHEETS
+  ========================================= -->
+
+  <link rel="icon"
+        href="/images/ui/logo.svg"
+        type="image/svg+xml">
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <link rel="stylesheet" href="/css/pages.css">
+
+  <link rel="stylesheet" href="/css/admin-profile.css">
+
+
+  <!-- ========================================
+       JAVASCRIPT
+  ========================================= -->
+
+  <script src="/js/main.js" defer></script>
+
+  <script src="/js/api.js" defer></script>
+
+  <script src="/js/admin-profile.js" defer></script>
+
+</head>
+
+
+<body class="dashboard-page admin-profile-page">
+
+
+<!-- ========================================
+     MAIN NAVIGATION
+========================================= -->
+
+<nav class="top-nav"
+     id="main-nav"
+     aria-label="Main navigation">
+
+  <a href="/index.html"
+     class="site-logo"
+     aria-label="ReValue home">
+
+    <img src="/images/ui/logo.svg"
+         alt="ReValue"
+         class="brand-logo"
+         width="160">
+
+  </a>
+
+  <button class="nav-hamburger"
+          id="nav-hamburger"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-controls="nav-links"
+          aria-expanded="false">
+
+    <span></span>
+    <span></span>
+    <span></span>
+
+  </button>
+
+  <div class="nav-links" id="nav-links">
+
+    <a href="/index.html">Home</a>
+
+    <a href="/about.html">About Us</a>
+
+    <a href="/rewards.html">Explore Rewards</a>
+
+    <a href="/admin-profile.html"
+       class="current-page"
+       aria-current="page">
+
+      Admin Profile
+
+    </a>
+
+    <button id="logout-button"
+            class="outline-button"
+            type="button"
+            disabled>
+
+      Log out
+
+    </button>
+
+  </div>
+
+</nav>
+
+
+<!-- ========================================
+     MAIN ADMIN PROFILE
+========================================= -->
+
+<main class="dashboard-main admin-main">
+
+
+  <!-- ====================================
+       SECTION 01 — ADMIN INTRODUCTION
+  ===================================== -->
+
+  <header class="dashboard-header">
+
+    <div>
+
+      <p class="section-label">
+        REVALUE ADMINISTRATION
+      </p>
+
+      <h1>
+
+        Manage with <em>purpose.</em>
+
+      </h1>
+
+      <p class="lead">
+
+        Manage simulated loyalty point allocations
+        and monitor administrative activity.
+
+      </p>
+
+    </div>
+
+    <div class="dashboard-account">
+
+            <span class="dashboard-account-label">
+                ADMINISTRATOR ACCOUNT
+            </span>
+
+      <strong id="admin-full-name">
+        Loading...
+      </strong>
+
+      <span id="admin-email"></span>
+
+      <span class="admin-role-badge">
+                Administrator
+            </span>
+
+    </div>
+
+  </header>
+
+
+  <!-- Administrative Feedback -->
+
+  <p id="admin-status"
+     class="status-line"
+     role="status"
+     aria-live="polite">
+
+    Checking your session...
+
+  </p>
+
+
+  <!-- ====================================
+       SECTION 02 — ADMIN OVERVIEW
+  ===================================== -->
+
+  <section class="dashboard-section"
+           aria-labelledby="overview-heading">
+
+    <div class="dashboard-section-heading">
+
+      <p class="section-label">
+        01 / ADMINISTRATIVE OVERVIEW
+      </p>
+
+      <h2 id="overview-heading">
+
+        Your administration <em>at a glance.</em>
+
+      </h2>
+
+      <p>
+
+        Review registered users, active loyalty
+        providers and recent allocation activity.
+
+      </p>
+
+    </div>
+
+    <div class="admin-overview-grid">
+
+      <article class="editorial-card admin-stat-card">
+
+                <span class="card-number">
+                    REGISTERED USERS
+                </span>
+
+        <strong id="total-users"
+                class="admin-stat-value">
+
+          —
+
+        </strong>
+
+        <p>
+
+          Regular users registered with ReValue.
+
+        </p>
+
+      </article>
+
+
+      <article class="editorial-card admin-stat-card">
+
+                <span class="card-number">
+                    ACTIVE PROVIDERS
+                </span>
+
+        <strong id="total-providers"
+                class="admin-stat-value">
+
+          —
+
+        </strong>
+
+        <p>
+
+          Loyalty providers available for allocation.
+
+        </p>
+
+      </article>
+
+
+      <article class="editorial-card admin-stat-card">
+
+                <span class="card-number">
+                    RECENT ALLOCATIONS
+                </span>
+
+        <strong id="total-allocations"
+                class="admin-stat-value">
+
+          —
+
+        </strong>
+
+        <p>
+
+          Allocation records in the latest activity
+          history, up to 50 entries.
+
+        </p>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- ====================================
+       SECTION 03 — POINT ALLOCATION
+  ===================================== -->
+
+  <section class="dashboard-section"
+           aria-labelledby="allocation-heading">
+
+    <div class="dashboard-section-heading">
+
+      <p class="section-label">
+        02 / LOYALTY POINT MANAGEMENT
+      </p>
+
+      <h2 id="allocation-heading">
+
+        Allocate loyalty <em>points.</em>
+
+      </h2>
+
+      <p>
+
+        Assign simulated loyalty points to a registered
+        user through an active loyalty provider.
+
+      </p>
+
+    </div>
+
+    <div class="admin-allocation-grid">
+
+
+      <!-- POINT ALLOCATION FORM -->
+
+      <article class="editorial-card dashboard-action-card">
+
+                <span class="card-number">
+                    NEW ALLOCATION
+                </span>
+
+        <h3>
+          Assign loyalty points
+        </h3>
+
+        <p>
+
+          Complete the information below to create
+          a new administrative allocation.
+
+        </p>
+
+        <form id="allocation-form"
+              class="compact-form">
+
+          <label for="allocation-user">
+            Registered user
+          </label>
+
+          <select id="allocation-user"
+                  required
+                  disabled>
+
+            <option value="">
+              Loading users...
+            </option>
+
+          </select>
+
+
+          <label for="allocation-provider">
+            Loyalty provider
+          </label>
+
+          <select id="allocation-provider"
+                  required
+                  disabled>
+
+            <option value="">
+              Loading providers...
+            </option>
+
+          </select>
+
+
+          <label for="allocation-points">
+            Points to allocate
+          </label>
+
+          <input id="allocation-points"
+                 type="number"
+                 min="0.01"
+                 max="9999999999999.99"
+                 step="0.01"
+                 placeholder="Enter points"
+                 required
+                 disabled>
+
+
+          <label for="allocation-reason">
+            Reason for allocation
+          </label>
+
+          <textarea id="allocation-reason"
+                    rows="4"
+                    maxlength="500"
+                    placeholder="Enter the reason for this allocation"
+                    aria-describedby="reason-help"
+                    required
+                    disabled></textarea>
+
+          <small id="reason-help"
+                 class="dashboard-note">
+
+            Maximum 500 characters.
+
+          </small>
+
+
+          <button id="allocation-button"
+                  class="main-button"
+                  type="submit"
+                  disabled>
+
+            Allocate points ↗
+
+          </button>
+
+
+          <p id="allocation-status"
+             class="status-line"
+             role="status"
+             aria-live="polite"></p>
+
+        </form>
+
+      </article>
+
+
+      <!-- ALLOCATION GUIDELINES -->
+
+      <article class="editorial-card admin-guidelines">
+
+                <span class="card-number">
+                    ADMINISTRATIVE GUIDELINES
+                </span>
+
+        <h3>
+          Responsible allocation
+        </h3>
+
+        <p>
+
+          Administrative allocations support the
+          simulation of loyalty reward programmes
+          within the ReValue platform.
+
+        </p>
+
+        <ul class="admin-guidelines-list">
+
+          <li>
+            Select the correct registered user.
+          </li>
+
+          <li>
+            Choose an active loyalty provider.
+          </li>
+
+          <li>
+            Enter a positive amount with up to
+            two decimal places.
+          </li>
+
+          <li>
+            Provide a clear reason for the allocation.
+          </li>
+
+          <li>
+            Review the information before submitting.
+          </li>
+
+        </ul>
+
+        <div class="admin-information">
+
+          <strong>
+            Allocation transparency
+          </strong>
+
+          <p>
+
+            Successful allocations are recorded
+            with the administrator, recipient,
+            loyalty provider, amount, reason
+            and creation date.
+
+          </p>
+
+          <p>
+
+            Allocated points are added to the user's
+            loyalty account, not directly to their
+            ReValue Credits balance.
+
+          </p>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- ====================================
+       SECTION 04 — ALLOCATION HISTORY
+  ===================================== -->
+
+  <section class="dashboard-section"
+           aria-labelledby="history-heading">
+
+    <div class="dashboard-section-heading">
+
+      <p class="section-label">
+        03 / ADMINISTRATIVE ACTIVITY
+      </p>
+
+      <h2 id="history-heading">
+
+        Allocation <em>history.</em>
+
+      </h2>
+
+      <p>
+
+        Review the latest 50 recorded loyalty
+        point allocations.
+
+      </p>
+
+    </div>
+
+    <div class="dashboard-transactions">
+
+      <div class="admin-history-toolbar">
+
+        <strong>
+          Recent point allocations
+        </strong>
+
+        <button id="refresh-allocations-button"
+                class="outline-button"
+                type="button"
+                disabled>
+
+          Refresh history
+
+        </button>
+
+      </div>
+
+
+      <!-- History Feedback -->
+
+      <p id="history-status"
+         class="status-line"
+         role="status"
+         aria-live="polite"></p>
+
+
+      <!-- Allocation History -->
+
+      <div id="allocations-list"
+           class="admin-allocations-list"
+           aria-live="polite">
+
+        <p class="dashboard-empty-state">
+
+          Loading allocation history...
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ====================================
+       SECTION 05 — PROJECT TRANSPARENCY
+  ===================================== -->
+
+  <aside class="dashboard-disclaimer">
+
+    <p class="section-label">
+      BUILT WITH PURPOSE
+    </p>
+
+    <h3>
+
+      Responsible management. Simulated value.
+
+    </h3>
+
+    <p>
+
+      ReValue is an academic software development
+      project exploring loyalty reward conversion
+      and digital credit management.
+
+      Administrative point allocations are simulated
+      and do not represent real loyalty programme
+      balances, monetary transfers or commercial
+      transactions.
+
+    </p>
+
+    <a href="/about.html" class="inline-link">
+
+      Learn more about ReValue ↗
+
+    </a>
+
+  </aside>
+
+</main>
+
+
+<!-- ========================================
+     FOOTER
+========================================= -->
+
+<footer class="site-footer">
+
+  <div class="footer-logo-wrap">
+
+    <img src="/images/ui/logo-light.svg"
+         alt="ReValue"
+         class="footer-brand-logo"
+         width="140">
+
+  </div>
+
+  <div class="footer-middle">
+
+    Give Your Points a Second Life.
+
+  </div>
+
+  <div class="footer-right">
+
+    © 2026 ReValue · Academic Project
+
+  </div>
+
+</footer>
+
+</body>
+
+</html>
